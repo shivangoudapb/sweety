@@ -1,6 +1,6 @@
 # Progress
 
-_Last updated: 2025-12-08 — core/optionals on `main`; UI polish in progress (local)_
+_Last updated: 2025-12-08 — ready to submit (push + email remaining if not sent)_
 
 ## Done (agent / code)
 
@@ -21,8 +21,8 @@ _Last updated: 2025-12-08 — core/optionals on `main`; UI polish in progress (l
 
 | Task | Details |
 | ---- | ------- |
-| **Screenshots** | `docs/screenshots/*.png` + embed in README [Screenshots](https://github.com/shivangoudapb/sweety#screenshots) |
-| **Recording** | 2–3 min walkthrough; script in `docs/06-testing-and-submission.md` §4 |
+| **Screenshots** | Done — embedded in README |
+| **Recording** | Done — [Loom](https://www.loom.com/share/ab11aac77e7b4cef8e4340beae05c8fc) linked in README |
 | **Live smoke test** | After last deploy: demo patient/doctor, validations, optional features you want to show |
 | **Keep-warm** | Optional UptimeRobot on `/api/health` during review week |
 | **Submit email** | Reply to Kenpath by **Wed 9 Dec 2026** with repo, live URL, recording/screenshots, list of optionals completed |

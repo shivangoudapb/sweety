@@ -8,12 +8,13 @@ A small web app for diabetes patients to record up to four blood glucose reading
 | **API (Render)** | [https://sweety-api-3ct1.onrender.com](https://sweety-api-3ct1.onrender.com)                       |
 | **API health**   | [https://sweety-api-3ct1.onrender.com/api/health](https://sweety-api-3ct1.onrender.com/api/health) |
 | **Source**       | [https://github.com/shivangoudapb/sweety](https://github.com/shivangoudapb/sweety)                 |
+| **Walkthrough**  | [2–3 min screen recording (Loom)](https://www.loom.com/share/ab11aac77e7b4cef8e4340beae05c8fc)     |
 
 **Demo logins (seeded on production):** patient `demo@example.com` / `Demo@1234`; doctor `doctor@example.com` / `Doctor@1234` (linked to the demo patient). Dev-only — change if you fork this repo.
 
 The API runs on Render’s **free tier**: the first request after idle can take **up to about a minute**; the UI shows a short “server waking up” message.
 
-<!-- Add screenshots under docs/screenshots/ and embed here before submission -->
+Screenshots and optional features are shown in [Screenshots](#screenshots) below.
 
 ## Features
 
@@ -472,19 +473,29 @@ Redeploy after merging to `main`: Vercel and Render auto-deploy from GitHub when
 
 ## Screenshots
 
-Add PNGs under `docs/screenshots/` and embed them below (human task before submit). Suggested captures:
+Live app captures (paths in `docs/screenshots/`).
 
-1. Login or register (with patient/doctor role if you show O7)
-2. Dashboard with readings and reports
-3. At least one validation error in the form
-4. All three report cards with data; one empty state
-5. Optional: month chart, All readings pagination, doctor patient view, Redis `X-Cache` in DevTools (optional)
+### Auth
 
-Example embed after you add files:
+![Login](docs/screenshots/login.png)
 
-```markdown
-![Dashboard](docs/screenshots/dashboard.png)
-```
+![Register (patient / doctor role)](docs/screenshots/register.png)
+
+### Dashboard & validation
+
+![Dashboard with readings, chart, and reports](docs/screenshots/dashboard.png)
+
+![Server validation message in the form](docs/screenshots/validation.png)
+
+![Empty report state](docs/screenshots/reports-empty.png)
+
+### Optional features
+
+![Monthly readings chart (O3)](docs/screenshots/chart.png)
+
+![Paginated all readings (O2)](docs/screenshots/readings-pagination.png)
+
+![Doctor view — patient reports (O7)](docs/screenshots/doctor-patient.png)
 
 ---
 
