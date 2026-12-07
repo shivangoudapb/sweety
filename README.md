@@ -344,6 +344,7 @@ _Planned: **Vercel** (frontend) + **Render** (API) + **Neon** (Postgres). Step-b
 
 - First request after idle on free Render can take **up to ~1 minute**; the UI shows a short waking-up message.
 - After deploy, set `VITE_API_URL` on Vercel and `CLIENT_ORIGIN` on Render to each other’s production URLs.
+- **Render:** set `DATABASE_URL`, `JWT_SECRET`, and the other production vars only — **do not** set `TEST_DATABASE_URL` (tests run locally, not on Render).
 
 ## Screenshots
 
