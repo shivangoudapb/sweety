@@ -2,16 +2,22 @@
 
 A small web app for diabetes patients to record up to four blood glucose readings per day and view daily and monthly reports. Built for the **Kenpath Junior Full Stack Developer** assignment.
 
-|                |                                    |
-| -------------- | ---------------------------------- |
-| **Live app**   | _Add URL after Phase 11 deploy_    |
-| **Repository** | _Your public GitHub `sweety` repo_ |
+|                  |                                                                                                    |
+| ---------------- | -------------------------------------------------------------------------------------------------- |
+| **Live app**     | [https://sweety-mocha.vercel.app](https://sweety-mocha.vercel.app)                                 |
+| **API (Render)** | [https://sweety-api-3ct1.onrender.com](https://sweety-api-3ct1.onrender.com)                       |
+| **API health**   | [https://sweety-api-3ct1.onrender.com/api/health](https://sweety-api-3ct1.onrender.com/api/health) |
+| **Source**       | [https://github.com/shivangoudapb/sweety](https://github.com/shivangoudapb/sweety)                 |
 
-<!-- After deploy: embed screenshots from docs/screenshots/ -->
+**Demo login (seeded on production):** `demo@example.com` / `Demo@1234` — dev-only credentials; change if you fork this repo.
+
+The API runs on Render’s **free tier**: the first request after idle can take **up to about a minute**; the UI shows a short “server waking up” message.
+
+<!-- Add screenshots under docs/screenshots/ and embed here before submission -->
 
 ## Features
 
-### Required (core) — complete locally
+### Required (core) — implemented and deployed
 
 - User registration and login (JWT + bcrypt)
 - Add, view, edit, and delete readings (four time slots per day)
@@ -166,16 +172,22 @@ erDiagram
 
 Unique `(user_id, reading_date, slot)` enforces one reading per slot per day at the database level.
 
-### Production deployment (planned — Phase 11)
+### Production deployment (live)
 
 ```mermaid
 flowchart LR
-  User[Reviewer browser] --> Vercel[Vercel Hobby]
-  User --> Render[Render free web service]
+  User[Browser] --> Vercel[sweety-mocha.vercel.app]
+  User --> Render[sweety-api-3ct1.onrender.com]
   Render --> Neon[Neon PostgreSQL]
 ```
 
-Details: [docs/05-deployment.md](docs/05-deployment.md).
+| Piece    | Provider                                       | Role                                                      |
+| -------- | ---------------------------------------------- | --------------------------------------------------------- |
+| Frontend | [Vercel](https://sweety-mocha.vercel.app)      | Static React build (`client/`, `vercel.json` SPA rewrite) |
+| API      | [Render](https://sweety-api-3ct1.onrender.com) | Node service (`server/`, `npm run start:prod`)            |
+| Database | Neon                                           | Postgres; migrations + seed on API start                  |
+
+Full deploy notes: [docs/05-deployment.md](docs/05-deployment.md).
 
 ---
 
@@ -197,7 +209,7 @@ docker exec sweety-postgres psql -U postgres -c "CREATE DATABASE sweety_test;"
 ## Installation
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/shivangoudapb/sweety.git
 cd sweety
 npm run install:all
 ```
@@ -219,18 +231,20 @@ npm run seed
 
 ## Environment variables
 
-| Variable            | Package | Required    | Purpose                                         | Example                                              |
-| ------------------- | ------- | ----------- | ----------------------------------------------- | ---------------------------------------------------- |
-| `NODE_ENV`          | server  | Yes         | Runtime mode                                    | `development`                                        |
-| `PORT`              | server  | No          | API port                                        | `4000`                                               |
-| `DATABASE_URL`      | server  | Yes         | Main Postgres URL                               | `postgres://postgres:postgres@localhost:5432/sweety` |
-| `TEST_DATABASE_URL` | server  | Yes (tests) | Test DB (name must include `test`)              | `postgres://…/sweety_test`                           |
-| `JWT_SECRET`        | server  | Yes         | Signing key; server refuses to start without it | long random string                                   |
-| `JWT_EXPIRES_IN`    | server  | No          | Token lifetime                                  | `7d`                                                 |
-| `BCRYPT_ROUNDS`     | server  | No          | bcrypt cost                                     | `10`                                                 |
-| `CLIENT_ORIGIN`     | server  | No          | CORS allow-list (comma-separated)               | `http://localhost:5173`                              |
-| `APP_TIMEZONE`      | server  | No          | IANA zone for “today”                           | `Asia/Kolkata`                                       |
-| `VITE_API_URL`      | client  | No          | API base                                        | `/api` (dev proxy) or `https://…onrender.com/api`    |
+| Variable            | Package | Required    | Purpose                                         | Example                                                                     |
+| ------------------- | ------- | ----------- | ----------------------------------------------- | --------------------------------------------------------------------------- |
+| `NODE_ENV`          | server  | Yes         | Runtime mode                                    | `development`                                                               |
+| `PORT`              | server  | No          | API port                                        | `4000`                                                                      |
+| `DATABASE_URL`      | server  | Yes         | Main Postgres URL                               | `postgres://postgres:postgres@localhost:5432/sweety`                        |
+| `TEST_DATABASE_URL` | server  | Yes (tests) | Test DB (name must include `test`)              | `postgres://…/sweety_test`                                                  |
+| `JWT_SECRET`        | server  | Yes         | Signing key; server refuses to start without it | long random string                                                          |
+| `JWT_EXPIRES_IN`    | server  | No          | Token lifetime                                  | `7d`                                                                        |
+| `BCRYPT_ROUNDS`     | server  | No          | bcrypt cost                                     | `10`                                                                        |
+| `CLIENT_ORIGIN`     | server  | No          | CORS allow-list (comma-separated)               | `http://localhost:5173` (local) or `https://sweety-mocha.vercel.app` (prod) |
+| `APP_TIMEZONE`      | server  | No          | IANA zone for “today”                           | `Asia/Kolkata`                                                              |
+| `VITE_API_URL`      | client  | No          | API base                                        | `/api` (local) or `https://sweety-api-3ct1.onrender.com/api` (prod)         |
+
+**Production (Render):** set `NODE_ENV=production`, `DATABASE_URL` (Neon), `JWT_SECRET`, and the rows above — **do not** set `TEST_DATABASE_URL` (local tests only).
 
 ## Scripts
 
@@ -244,6 +258,7 @@ npm run seed
 | `npm run seed`        | server | Demo user + sample readings (idempotent)    |
 | `npm test`            | server | Vitest integration suite                    |
 | `npm run dev`         | server | API with `--watch`                          |
+| `npm run start:prod`  | server | Migrate + seed + listen (used on Render)    |
 | `npm run build`       | client | Production build to `client/dist`           |
 
 ## Running locally
@@ -340,11 +355,28 @@ Use this on a **clean DB** after migrate + seed, or register a **new user** for 
 
 ## Deployment
 
-_Planned: **Vercel** (frontend) + **Render** (API) + **Neon** (Postgres). Step-by-step: [docs/05-deployment.md](docs/05-deployment.md)._
+Stack: **Vercel** (frontend) + **Render** (API) + **Neon** (Postgres).
 
-- First request after idle on free Render can take **up to ~1 minute**; the UI shows a short waking-up message.
-- After deploy, set `VITE_API_URL` on Vercel and `CLIENT_ORIGIN` on Render to each other’s production URLs.
-- **Render:** set `DATABASE_URL`, `JWT_SECRET`, and the other production vars only — **do not** set `TEST_DATABASE_URL` (tests run locally, not on Render).
+### Live URLs
+
+| Service      | URL                                             |
+| ------------ | ----------------------------------------------- |
+| Web app      | https://sweety-mocha.vercel.app                 |
+| API          | https://sweety-api-3ct1.onrender.com            |
+| Health check | https://sweety-api-3ct1.onrender.com/api/health |
+
+### How it is deployed
+
+| Where          | Setting                                                                                                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Vercel**     | Root `client`, build `npm run build`, output `dist`, env `VITE_API_URL=https://sweety-api-3ct1.onrender.com/api`                                                          |
+| **Render**     | Root `server`, build `npm install`, start **`npm run start:prod`** (migrations → seed → server), health path `/api/health`                                                |
+| **Render env** | `DATABASE_URL` (Neon pooled URL), `JWT_SECRET`, `JWT_EXPIRES_IN`, `BCRYPT_ROUNDS`, `APP_TIMEZONE`, `CLIENT_ORIGIN=https://sweety-mocha.vercel.app`, `NODE_ENV=production` |
+| **Neon**       | Postgres; schema created by `start:prod` migrations (or `docs/neon-bootstrap.sql` via SQL Editor if migrate cannot run locally)                                           |
+
+Cold starts: see note at top of README. Optional: ping `/api/health` every 10–14 minutes (e.g. UptimeRobot) during reviewer access so the API stays warm.
+
+Redeploy after merging to `main`: Vercel and Render auto-deploy from GitHub when connected.
 
 ## Screenshots
 
@@ -367,7 +399,8 @@ Add PNGs under `docs/screenshots/` (login, dashboard, validation errors, reports
 
 ### Deviations
 
-_None._
+1. **Neon migrate from my PC:** local DNS could not resolve the Neon host (`ENOTFOUND`); schema/seed run on Render via `npm run start:prod` instead of `npm run migrate` on the laptop.
+2. **`TEST_DATABASE_URL` on Render:** was briefly required by mistake; fixed so production only needs `DATABASE_URL` (see commit `fix(server): do not require TEST_DATABASE_URL in production`).
 
 ### What I would improve with more time
 
@@ -375,4 +408,4 @@ _None._
 - Shared validation schemas (Zod) between client and server
 - E2E tests (Playwright) and GitHub Actions CI
 - Per-user timezone preference
-- `start:prod` script on Render (migrate + listen) — to be added in Phase 11 deploy commit
+- Run seed only once on deploy (not on every Render restart)
