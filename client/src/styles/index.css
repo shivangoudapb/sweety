@@ -339,3 +339,51 @@ select {
 .app-footer a + span + a {
   margin-left: 0;
 }
+
+.chart-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.chart-card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.chart-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.chart-plot {
+  width: 100%;
+  min-height: 320px;
+}
+
+.chart-empty {
+  padding: 1.5rem 0;
+  text-align: center;
+}
+
+.chart-tooltip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow);
+}
+
+.chart-tooltip-title {
+  margin: 0 0 0.35rem;
+  font-weight: 600;
+}
+
+.chart-tooltip ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}

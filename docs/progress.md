@@ -22,14 +22,14 @@ Work on `feat/*` branches; merge when tested; redeploy; update README.
 | #   | Branch                  | Feature                       | Status      |
 | --- | ----------------------- | ----------------------------- | ----------- |
 | O1  | `feat/docker`           | Docker Compose                | Done        |
-| O2  | `feat/pagination`       | Pagination on `GET /readings` | Done (branch) |
-| O3  | `feat/charts`           | Monthly line chart            | Not started |
+| O2  | `feat/pagination`       | Pagination on `GET /readings` | Done        |
+| O3  | `feat/charts`           | Monthly line chart            | Done (branch) |
 | O4  | `feat/frontend-tests`   | RTL reading form tests        | Not started |
 | O5  | `feat/redis-cache`      | Redis report cache            | Not started |
 | O6  | `feat/bullmq-reminders` | BullMQ reminder job           | Not started |
 | O7  | `feat/doctor-role`      | Doctor role                   | Not started |
 
-**Next optional:** O3 Charts (`feat/charts`).
+**Next optional:** O4 frontend tests (`feat/frontend-tests`).
 
 ## Human-only tasks outstanding
 

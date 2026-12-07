@@ -30,6 +30,7 @@ The API runs on Render’s **free tier**: the first request after idle can take 
 
 - **O1 – Docker Compose** — see [Docker Compose](#docker-compose)
 - **O2 – Pagination** on `GET /api/readings` (`page`, `limit`, max 200); UI at [/readings](https://sweety-mocha.vercel.app/readings) (after deploy)
+- **O3 – Monthly chart** — Recharts line chart on the dashboard for the month of the selected date (four lines, one per slot); `cd client && npm test` for the chart data helper
 
 ## Tech stack
 
@@ -39,8 +40,8 @@ The API runs on Render’s **free tier**: the first request after idle can take 
 | Database   | PostgreSQL (`pg`, parameterised SQL, `node-pg-migrate`) |
 | Auth       | bcryptjs, JWT (`Authorization: Bearer`)                 |
 | Validation | Zod (auth); custom rules (readings)                     |
-| Frontend   | React 19, Vite, React Router                            |
-| Tests      | Vitest + Supertest                                      |
+| Frontend   | React 19, Vite, React Router, Recharts (O3 chart)       |
+| Tests      | Vitest + Supertest (server); Vitest (client chart helper) |
 
 ---
 
@@ -253,13 +254,14 @@ npm run seed
 | --------------------- | ------ | ------------------------------------------- |
 | `npm run install:all` | root   | Install root + server + client dependencies |
 | `npm run dev`         | root   | API + client together (`concurrently`)      |
-| `npm test`            | root   | Server tests (client tests optional)        |
+| `npm test`            | root   | Server tests only                           |
 | `npm run lint`        | root   | ESLint + Prettier check both packages       |
 | `npm run migrate`     | server | Apply Postgres migrations                   |
 | `npm run seed`        | server | Demo user + sample readings (idempotent)    |
 | `npm test`            | server | Vitest integration suite                    |
 | `npm run dev`         | server | API with `--watch`                          |
 | `npm run start:prod`  | server | Migrate + seed + listen (used on Render)    |
+| `npm test`            | client | Vitest (monthly chart data helper, O3)      |
 | `npm run build`       | client | Production build to `client/dist`           |
 
 ## Running locally

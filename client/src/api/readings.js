@@ -13,6 +13,16 @@ export function fetchReadingsPage({ page = 1, limit = 20 } = {}) {
   return apiFetchEnvelope(`/readings?${params}`);
 }
 
+export function fetchReadingsRange({ from, to, limit = 200, page = 1 } = {}) {
+  const params = new URLSearchParams({
+    from,
+    to,
+    page: String(page),
+    limit: String(limit),
+  });
+  return apiFetchEnvelope(`/readings?${params}`);
+}
+
 export function createReading(payload) {
   return apiFetch('/readings', { method: 'POST', body: JSON.stringify(payload) });
 }

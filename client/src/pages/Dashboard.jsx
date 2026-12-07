@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import * as readingsApi from '../api/readings.js';
 import * as reportsApi from '../api/reports.js';
 import { Layout } from '../components/Layout.jsx';
@@ -6,6 +6,12 @@ import { ReadingForm } from '../components/ReadingForm.jsx';
 import { ReadingList } from '../components/ReadingList.jsx';
 import { ReportCard } from '../components/ReportCard.jsx';
 import { todayIso } from '../utils/dates.js';
+
+const MonthlyReadingsChart = lazy(() =>
+  import('../components/MonthlyReadingsChart.jsx').then((m) => ({
+    default: m.MonthlyReadingsChart,
+  })),
+);
 
 export default function Dashboard() {
   const [selectedDate, setSelectedDate] = useState(todayIso());
@@ -18,6 +24,7 @@ export default function Dashboard() {
   const [reports, setReports] = useState({ daily: null, mtd: null, monthly: null });
   const [reportsLoading, setReportsLoading] = useState(true);
   const [reportsError, setReportsError] = useState({ daily: '', mtd: '', monthly: '' });
+  const [chartRefreshKey, setChartRefreshKey] = useState(0);
 
   const loadReadings = useCallback(async () => {
     setReadingsLoading(true);
@@ -65,6 +72,7 @@ export default function Dashboard() {
   const refreshAll = useCallback(() => {
     loadReadings();
     loadReports();
+    setChartRefreshKey((k) => k + 1);
   }, [loadReadings, loadReports]);
 
   useEffect(() => {
@@ -127,6 +135,18 @@ export default function Dashboard() {
           onCancelEdit={() => setEditing(null)}
         />
       </div>
+
+      <Suspense
+        fallback={
+          <section className="card chart-card">
+            <p className="muted" role="status">
+              Loading chart…
+            </p>
+          </section>
+        }
+      >
+        <MonthlyReadingsChart key={chartRefreshKey} selectedDate={selectedDate} />
+      </Suspense>
 
       <section className="reports-section">
         <h2>Reports</h2>
