@@ -1,6 +1,6 @@
 # Progress
 
-_Last updated: 2025-12-07 (Phase 1 in progress)_
+_Last updated: 2025-12-07 (Phases 4–9 core backend + frontend)_
 
 ## Done
 
@@ -12,11 +12,16 @@ _Last updated: 2025-12-07 (Phase 1 in progress)_
 - `server/.env` created locally (gitignored) — not on GitHub
 - Phase 1: env config, pool, migration 001, Express app, `GET /api/health`, Vitest + Supertest
 - Phase 2: register, login, `/auth/me`, JWT middleware, rate limiting
-- Phase 3: readings CRUD, five validation rules, user isolation (16 tests total)
+- Phase 3: readings CRUD, five validation rules, user isolation
+- Phase 4: report endpoints + date range tests (27 server tests)
+- Phase 5: README env/scripts pass for server
+- Phases 6–8: React dashboard (auth, readings, reports)
+- Phase 9: idempotent seed (`demo@example.com`)
 
 ## Next
 
-- Phase 4 – Reports
+- Phase 10 – Manual E2E pass + README polish
+- Phase 11 – Deploy (Neon, Render, Vercel) — **human** accounts
 
 ## Open assumptions
 
