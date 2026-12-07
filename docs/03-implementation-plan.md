@@ -4,10 +4,10 @@ Follow the phases in order. Commit as you go (rule 1). Tick boxes in your head o
 
 ## Timeline (planning date: Monday 7 Dec 2026, deadline Wednesday 9 Dec 2026)
 
-| When | Target |
-|------|--------|
-| Mon 7 Dec | Phases 0–5: setup, database, auth, readings, reports, backend tests (backend complete and tested) |
-| Tue 8 Dec | Phases 6–10: frontend, seed, README. Phase 11: deploy core. **Core checkpoint reached by Tuesday night** |
+| When                | Target                                                                                                                                           |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Mon 7 Dec           | Phases 0–5: setup, database, auth, readings, reports, backend tests (backend complete and tested)                                                |
+| Tue 8 Dec           | Phases 6–10: frontend, seed, README. Phase 11: deploy core. **Core checkpoint reached by Tuesday night**                                         |
 | Wed 9 Dec (morning) | Optionals in the given order, final README/Notes, screenshots/recording, **submit with buffer, before the end of the day and ideally by midday** |
 
 Optionals only happen if the core checkpoint is reached. Anything unfinished stays on its own branch and is not merged.
@@ -15,6 +15,7 @@ Optionals only happen if the core checkpoint is reached. Anything unfinished sta
 ---
 
 ## Phase 0 – Repo and tooling
+
 - [ ] `git init`, `.gitignore` (node_modules, `.env`, `dist`, logs, coverage), `.nvmrc`
 - [ ] Root `package.json` with convenience scripts; `server/` and `client/` scaffolds
 - [ ] ESLint + Prettier configured; one lint command per package and at the root
@@ -25,6 +26,7 @@ Optionals only happen if the core checkpoint is reached. Anything unfinished sta
 **Human tasks:** have PostgreSQL available (local install, Docker Desktop, or a free Neon dev database) and create two databases: `sweety` and `sweety_test`. If none is available, ask the human before continuing.
 
 ## Phase 1 – Server foundation and database
+
 - [ ] `config/env.js` with validation (fail fast on missing `JWT_SECRET` / `DATABASE_URL`)
 - [ ] `db/pool.js` with the `DATE` string parser, error handler, timeouts
 - [ ] Migration tool wired up with `npm run migrate` (and a down/rollback script if the tool provides it)
@@ -36,12 +38,14 @@ Optionals only happen if the core checkpoint is reached. Anything unfinished sta
 **Done when:** `npm run migrate` builds the schema, `npm run dev` serves `/api/health`, `npm test` passes.
 
 ## Phase 2 – Authentication
+
 - [ ] `POST /auth/register` (validation, lower-cased email, bcrypt hash, duplicate email → 409, returns user + JWT)
 - [ ] `POST /auth/login` (generic failure message), `GET /auth/me`
 - [ ] Auth middleware; rate limiting on auth routes
 - [ ] Tests: register OK; duplicate email; invalid input; password is stored hashed (not equal to the plain text, starts with the bcrypt prefix); login OK/fail; protected route without token → 401; `password_hash` never appears in a response
 
 ## Phase 3 – Readings CRUD with validation
+
 - [ ] `utils/slots.js`, `utils/dates.js` (`getToday()` with `APP_TIMEZONE`, date format validation, comparison helpers)
 - [ ] Reading validation in the service layer in the order from `02-architecture.md` section 7
 - [ ] `POST`, `GET` (with `date`, `from`, `to` filters), `PUT`, `DELETE`, always scoped to the user; other user's id → 404
@@ -55,6 +59,7 @@ Optionals only happen if the core checkpoint is reached. Anything unfinished sta
   - [ ] delete then re-add the same slot works
 
 ## Phase 4 – Reports
+
 - [ ] Range helpers in `utils/dates.js` (pure, unit tested)
 - [ ] Stats query (count, max, min, average rounded to 1 decimal) and daily readings list
 - [ ] Three endpoints with `date` param handling, default today, future date rejected
@@ -66,6 +71,7 @@ Optionals only happen if the core checkpoint is reached. Anything unfinished sta
   - [ ] daily report lists readings in slot order
 
 ## Phase 5 – Backend wrap-up
+
 - [ ] Run the whole suite, lint, and a manual pass with curl/REST client on a seeded database
 - [ ] Update README (server setup, env vars, scripts) and `server/.env.example`
 - [ ] Update `docs/progress.md`
@@ -73,6 +79,7 @@ Optionals only happen if the core checkpoint is reached. Anything unfinished sta
 **Done when:** every required backend rule is enforced and tested; all tests green.
 
 ## Phase 6 – Frontend foundation and auth
+
 - [ ] Vite + React, router, `apiFetch` wrapper, `AuthContext` (restore session via `/auth/me`), `ProtectedRoute`
 - [ ] Vite dev proxy for `/api`; `client/.env.example`
 - [ ] Login and Register pages with client validation and server error display
@@ -80,12 +87,14 @@ Optionals only happen if the core checkpoint is reached. Anything unfinished sta
 - [ ] Layout, basic responsive styling
 
 ## Phase 7 – Frontend readings
+
 - [ ] Date selector (max today), readings list for that date, "x of 4 slots filled"
 - [ ] Reading form for add and edit: required / range / whole number / future date client checks plus server error display with the exact messages
 - [ ] Delete with confirmation; loading, error and empty states
 - [ ] Refresh list and reports after any change
 
 ## Phase 8 – Frontend reports
+
 - [ ] Three report cards (daily, month-to-date, monthly) for the selected date
 - [ ] Formatted ranges (`15 Oct 2026`, `1 Oct – 15 Oct 2026`, `1 Sep – 30 Sep 2026`)
 - [ ] Daily card lists readings with slot labels
@@ -93,18 +102,22 @@ Optionals only happen if the core checkpoint is reached. Anything unfinished sta
 - [ ] "Server is waking up" message for slow first requests
 
 ## Phase 9 – Seed script
+
 - [ ] `server/src/db/seed.js` and `npm run seed` as specified in `06-testing-and-submission.md`
 - [ ] Idempotent; touches only the demo user's data
 - [ ] README: demo credentials and how to run the seed
 
 ## Phase 10 – Core documentation and quality pass
+
 - [ ] README complete for the core (install, DB setup, migrate, seed, run server/client, run tests, env table, scripts, API summary, Notes)
 - [ ] `.env.example` files complete
 - [ ] Lint clean, no leftover debug code, no unused dependencies
 - [ ] Manual end-to-end walkthrough on a clean database: register → add 4 readings → trigger each validation error → edit → delete → check the three reports → empty states
 
 ## Phase 11 – Deploy the core (Tier 2)
+
 Follow `05-deployment.md`.
+
 - [ ] Deployment config files committed (`client/vercel.json`, optional `render.yaml`)
 - [ ] Human creates Neon, Render and Vercel projects and sets env vars; agent supplies exact values/steps
 - [ ] Migrations and seed run against Neon
@@ -112,7 +125,9 @@ Follow `05-deployment.md`.
 - [ ] README: live URL, demo credentials, cold start note
 
 ## Core checkpoint (gate for any optional work)
+
 All of the following must be true. Then tag `v1.0-core`:
+
 - [ ] All required features work locally **and** on the deployed app
 - [ ] All five validation rules show the exact messages in the UI
 - [ ] Backend tests pass; lint passes
@@ -121,9 +136,11 @@ All of the following must be true. Then tag `v1.0-core`:
 - [ ] `docs/progress.md` is up to date
 
 ## Phase 12 – Optional features
+
 See `04-optional-features.md`. One branch per feature, in the listed order, merged only when working and tested.
 
 ## Phase 13 – Final polish and submission
+
 - [ ] README final pass: Notes (assumptions, deviations, improvements with more time), feature list including which optionals were completed, screenshots embedded
 - [ ] Re-verify the live app after the last merge/deploy
 - [ ] Human records screenshots / 2–3 minute demo (script in `06-testing-and-submission.md`)

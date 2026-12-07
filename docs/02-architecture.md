@@ -4,19 +4,19 @@ Design guidance for the **required scope**. Optional features add to this in `04
 
 ## 1. Stack
 
-| Layer | Choice | Notes |
-|-------|--------|-------|
-| Runtime | Node.js LTS (22, or 20.19+) | Set `engines`, add `.nvmrc` |
-| API | Express (4 or 5) | In Express 4, wrap async handlers; Express 5 handles rejected promises natively |
-| DB access | `pg` (Pool) + parameterised SQL | No ORM |
-| Migrations | `node-pg-migrate` (or equivalent) | Plain SQL or JS migrations, idempotent, run via `npm run migrate` |
-| Validation | `zod` (or hand-written) | Server is the authority |
-| Auth | `bcryptjs`, `jsonwebtoken` | |
-| Security | `helmet`, `cors`, `express-rate-limit` | |
-| Server tests | Vitest + Supertest (or Jest if CommonJS) | Real Postgres test DB |
-| Frontend | React + Vite + `react-router-dom` | Plain CSS |
-| Frontend tests | Vitest + React Testing Library | Bonus (see optional doc) |
-| Lint/format | ESLint + Prettier | Root config shared by both packages |
+| Layer          | Choice                                   | Notes                                                                           |
+| -------------- | ---------------------------------------- | ------------------------------------------------------------------------------- |
+| Runtime        | Node.js LTS (22, or 20.19+)              | Set `engines`, add `.nvmrc`                                                     |
+| API            | Express (4 or 5)                         | In Express 4, wrap async handlers; Express 5 handles rejected promises natively |
+| DB access      | `pg` (Pool) + parameterised SQL          | No ORM                                                                          |
+| Migrations     | `node-pg-migrate` (or equivalent)        | Plain SQL or JS migrations, idempotent, run via `npm run migrate`               |
+| Validation     | `zod` (or hand-written)                  | Server is the authority                                                         |
+| Auth           | `bcryptjs`, `jsonwebtoken`               |                                                                                 |
+| Security       | `helmet`, `cors`, `express-rate-limit`   |                                                                                 |
+| Server tests   | Vitest + Supertest (or Jest if CommonJS) | Real Postgres test DB                                                           |
+| Frontend       | React + Vite + `react-router-dom`        | Plain CSS                                                                       |
+| Frontend tests | Vitest + React Testing Library           | Bonus (see optional doc)                                                        |
+| Lint/format    | ESLint + Prettier                        | Root config shared by both packages                                             |
 
 ## 2. Repository layout
 
@@ -69,26 +69,26 @@ Provide `server/.env.example` and `client/.env.example`. (A root `.env.example` 
 
 **Server**
 
-| Variable | Example / default | Notes |
-|----------|-------------------|-------|
-| `NODE_ENV` | `development` | `test` in tests, `production` on Render |
-| `PORT` | `4000` | Render injects its own |
-| `DATABASE_URL` | `postgres://user:pass@localhost:5432/sweety` | Neon string in production (includes `sslmode=require`) |
-| `TEST_DATABASE_URL` | `postgres://user:pass@localhost:5432/sweety_test` | Name must contain `test` |
-| `JWT_SECRET` | `change-me` | Required. Long random value in production |
-| `JWT_EXPIRES_IN` | `7d` | |
-| `BCRYPT_ROUNDS` | `10` | Use a low value in tests for speed |
-| `CLIENT_ORIGIN` | `http://localhost:5173` | CORS allow-list (comma-separated allowed) |
-| `APP_TIMEZONE` | `Asia/Kolkata` | IANA zone used for "today" |
-| `REDIS_URL` | *(optional)* | Added by the Redis bonus |
-| `ENABLE_JOBS` | `false` | Added by the BullMQ bonus |
-| `REMINDER_CRON` | `0 20 * * *` | Added by the BullMQ bonus |
+| Variable            | Example / default                                 | Notes                                                  |
+| ------------------- | ------------------------------------------------- | ------------------------------------------------------ |
+| `NODE_ENV`          | `development`                                     | `test` in tests, `production` on Render                |
+| `PORT`              | `4000`                                            | Render injects its own                                 |
+| `DATABASE_URL`      | `postgres://user:pass@localhost:5432/sweety`      | Neon string in production (includes `sslmode=require`) |
+| `TEST_DATABASE_URL` | `postgres://user:pass@localhost:5432/sweety_test` | Name must contain `test`                               |
+| `JWT_SECRET`        | `change-me`                                       | Required. Long random value in production              |
+| `JWT_EXPIRES_IN`    | `7d`                                              |                                                        |
+| `BCRYPT_ROUNDS`     | `10`                                              | Use a low value in tests for speed                     |
+| `CLIENT_ORIGIN`     | `http://localhost:5173`                           | CORS allow-list (comma-separated allowed)              |
+| `APP_TIMEZONE`      | `Asia/Kolkata`                                    | IANA zone used for "today"                             |
+| `REDIS_URL`         | _(optional)_                                      | Added by the Redis bonus                               |
+| `ENABLE_JOBS`       | `false`                                           | Added by the BullMQ bonus                              |
+| `REMINDER_CRON`     | `0 20 * * *`                                      | Added by the BullMQ bonus                              |
 
 **Client**
 
-| Variable | Example / default | Notes |
-|----------|-------------------|-------|
-| `VITE_API_URL` | `/api` | In dev, Vite proxies `/api` to `http://localhost:4000`. In production set to the Render API URL + `/api` |
+| Variable       | Example / default | Notes                                                                                                    |
+| -------------- | ----------------- | -------------------------------------------------------------------------------------------------------- |
+| `VITE_API_URL` | `/api`            | In dev, Vite proxies `/api` to `http://localhost:4000`. In production set to the Render API URL + `/api` |
 
 ## 4. Database schema (migration 001)
 
@@ -120,12 +120,12 @@ CREATE TABLE readings (
 - **No `role` column and no doctor tables in the core.** The Doctor bonus adds them in its own migration.
 - Slot keys and labels (keep in `utils/slots.js` on the server and mirrored in the client):
 
-| Key | Label |
-|-----|-------|
-| `morning` | Morning (fasting) |
-| `after_breakfast` | After breakfast |
-| `after_lunch` | After lunch |
-| `after_dinner` | After dinner |
+| Key               | Label             |
+| ----------------- | ----------------- |
+| `morning`         | Morning (fasting) |
+| `after_breakfast` | After breakfast   |
+| `after_lunch`     | After lunch       |
+| `after_dinner`    | After dinner      |
 
 Slots are always displayed and sorted in this order.
 
@@ -134,9 +134,11 @@ Slots are always displayed and sorted in this order.
 Base path `/api`. JSON in and out. JSON keys are camelCase; DB columns are snake_case. All routes except `auth/register`, `auth/login` and `health` require `Authorization: Bearer <token>`.
 
 ### Health
+
 - `GET /api/health` → `200 { "status": "ok" }`. No DB access (so it can be used as a keep-warm ping without waking the database).
 
 ### Auth
+
 - `POST /api/auth/register` `{ name, email, password }` → `201 { data: { user: { id, name, email }, token } }`
 - `POST /api/auth/login` `{ email, password }` → `200` same shape
 - `GET /api/auth/me` → `200 { data: { user } }`
@@ -144,6 +146,7 @@ Base path `/api`. JSON in and out. JSON keys are camelCase; DB columns are snake
 Rules: name 1–100 chars (trimmed); valid email; password 8–72 characters (bcrypt limit). Duplicate email → `409`. Wrong credentials → `401` with a generic message.
 
 ### Readings
+
 Reading object: `{ id, date: "YYYY-MM-DD", slot, slotLabel, value, createdAt, updatedAt }`.
 
 - `POST /api/readings` `{ date, slot, value }` → `201 { data: reading }`
@@ -154,6 +157,7 @@ Reading object: `{ id, date: "YYYY-MM-DD", slot, slotLabel, value, createdAt, up
 Always return a `{ data: ... }` envelope so the pagination bonus can later add a `pagination` key without a breaking change.
 
 ### Reports
+
 All take `?date=YYYY-MM-DD` (defaults to today in `APP_TIMEZONE`; future dates rejected with the standard future-date message).
 
 - `GET /api/reports/daily`
@@ -177,12 +181,19 @@ All take `?date=YYYY-MM-DD` (defaults to today in `APP_TIMEZONE`; future dates r
 - The frontend formats ranges for display (`1 Oct – 15 Oct 2026`).
 
 ### Status codes
+
 `400` validation or bad input · `401` missing/invalid token or bad credentials · `404` not found (including other users' readings) · `409` conflict (duplicate email, duplicate slot, daily limit) · `429` rate limited · `500` unexpected.
 
 ## 6. Error format
 
 ```json
-{ "error": { "code": "VALIDATION_ERROR", "message": "Value must be between 40 and 600 mg/dl.", "field": "value" } }
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Value must be between 40 and 600 mg/dl.",
+    "field": "value"
+  }
+}
 ```
 
 `field` is optional (`value`, `date`, `slot`, `email`, `password`, `name`). Suggested codes: `VALIDATION_ERROR`, `DUPLICATE_SLOT`, `DAILY_LIMIT`, `EMAIL_TAKEN`, `UNAUTHORIZED`, `NOT_FOUND`, `RATE_LIMITED`, `INTERNAL`. The frontend shows `message` and uses `field` to highlight the right input.
@@ -204,11 +215,11 @@ Do steps 5 and 6 inside one transaction, and treat the DB unique violation as th
 
 Range helpers (pure functions, unit tested):
 
-| Type | from | to |
-|------|------|----|
-| daily | selected date | selected date |
-| month-to-date | first day of the selected date's month | selected date |
-| monthly | first day of the **previous** month | last day of the previous month |
+| Type          | from                                   | to                             |
+| ------------- | -------------------------------------- | ------------------------------ |
+| daily         | selected date                          | selected date                  |
+| month-to-date | first day of the selected date's month | selected date                  |
+| monthly       | first day of the **previous** month    | last day of the previous month |
 
 Edge cases to test: selected date is the 1st; January → previous month is December of the previous year; February in leap and non-leap years; month lengths of 30/31 days.
 
@@ -216,11 +227,13 @@ Stats in one SQL query, scoped by `user_id` and `reading_date BETWEEN $from AND 
 `COUNT(*)::int`, `MAX(value)`, `MIN(value)`, `ROUND(AVG(value), 1)`. Convert the average to a JS number. Return `null`s when `count` is 0. The daily report additionally selects the readings ordered by slot order.
 
 ## 9. Authentication flow
+
 - Register/login return a JWT (payload: user id; expiry from env). The client stores it (localStorage), sends it on every request, and clears it on a `401`.
 - Auth middleware verifies the token, loads (or trusts) the user id, and attaches `req.user`.
 - `GET /auth/me` lets the client restore the session after a page reload.
 
 ## 10. Server details
+
 - `pool.js`: set the `DATE` type parser to return strings; add a pool `error` handler; use a generous `connectionTimeoutMillis` (about 10 s) because Neon may need a moment to wake from scale-to-zero; keep the pool small (for example `max: 5`).
 - `app.js` exports the app without listening, so tests can use Supertest.
 - Central error handler converts `AppError` to the error format and hides internals for unknown errors.
@@ -230,10 +243,12 @@ Stats in one SQL query, scoped by `user_id` and `reading_date BETWEEN $from AND 
 ## 11. Frontend design
 
 **Routes**
+
 - `/login`, `/register`: public
 - `/`: protected dashboard (redirect to `/login` if not authenticated; redirect away from login/register if authenticated)
 
 **Dashboard (single page, simple layout)**
+
 1. Header: app name "Sweety", user name, logout.
 2. **Date selector** (max = today). It drives everything below. Default is today.
 3. **Readings for the selected date:** list with slot label, value, edit and delete (delete asks for confirmation using an in-page confirm, not `window.confirm` if it hurts testability; either is acceptable). Shows how many of 4 slots are filled.
@@ -245,4 +260,5 @@ Stats in one SQL query, scoped by `user_id` and `reading_date BETWEEN $from AND 
 **Frontend plumbing:** one `apiFetch` wrapper that adds the token, parses `{ error: { message } }` into a thrown error carrying `message` and `field`, and triggers logout on `401`. Keep components small; keep pure helpers (date formatting, range label formatting, slot labels) in `utils/` with unit tests where cheap.
 
 ## 12. What is deliberately left to you
+
 Exact file names, validation library details, CSS approach, folder naming inside `components/`, whether `PUT` uses a transaction helper, logging library, and small response-field additions. Stay consistent and keep it simple.

@@ -2,12 +2,7 @@ import 'dotenv/config';
 import bcrypt from 'bcryptjs';
 import env from '../config/env.js';
 import { closePool, getPool } from './pool.js';
-import {
-  getToday,
-  lastDayOfMonth,
-  previousMonthRange,
-  startOfMonth,
-} from '../utils/dates.js';
+import { getToday, lastDayOfMonth, previousMonthRange, startOfMonth } from '../utils/dates.js';
 
 const DEMO_EMAIL = 'demo@example.com';
 const DEMO_PASSWORD = 'Demo@1234';
@@ -107,7 +102,9 @@ async function main() {
     [userId, prev.from],
   );
 
-  console.log(`Seed complete for ${DEMO_EMAIL} (${DEMO_NAME}): ${count}+ readings through ${today}.`);
+  console.log(
+    `Seed complete for ${DEMO_EMAIL} (${DEMO_NAME}): ${count}+ readings through ${today}.`,
+  );
   await closePool();
 }
 

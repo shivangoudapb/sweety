@@ -17,37 +17,41 @@ A small web app where a diabetes patient records up to 4 blood glucose readings 
 ## 2. Required features
 
 ### 2.1 Sign up and log in
+
 - Register with name, email and password, then log in.
 - Passwords stored hashed with bcrypt, never as plain text.
 - After login, a user sees only their own readings.
 
 ### 2.2 Add, view, edit, delete readings
+
 Each reading has a **date**, a **time slot** and a **value in mg/dl**.
 
 The 4 slots: **Morning (fasting)**, **After breakfast**, **After lunch**, **After dinner**.
 
 Validation rules. A clear error message must be shown **in the UI** when one fails:
 
-| Rule | Exact error message |
-|------|---------------------|
-| Value is required | `Please enter a glucose value.` |
-| Value must be a whole number between 40 and 600 | `Value must be between 40 and 600 mg/dl.` |
-| Only one reading per slot per day | `You already have an After lunch reading for this date.` (slot name changes with the slot) |
-| Maximum 4 readings per day | `You can add only 4 readings per day.` |
-| Date cannot be in the future | `Date cannot be in the future.` |
+| Rule                                            | Exact error message                                                                        |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Value is required                               | `Please enter a glucose value.`                                                            |
+| Value must be a whole number between 40 and 600 | `Value must be between 40 and 600 mg/dl.`                                                  |
+| Only one reading per slot per day               | `You already have an After lunch reading for this date.` (slot name changes with the slot) |
+| Maximum 4 readings per day                      | `You can add only 4 readings per day.`                                                     |
+| Date cannot be in the future                    | `Date cannot be in the future.`                                                            |
 
 ### 2.3 Reports
+
 Each report shows **highest, lowest, average (rounded to 1 decimal) and number of readings**. If there are no readings, show a friendly empty state.
 
-| Report | Date range | Example (selected date 15 Oct 2026) |
-|--------|-----------|--------------------------------------|
-| Daily | The selected date | 15 Oct 2026 |
-| Month-to-date | 1st of the month up to the selected date | 1 Oct – 15 Oct 2026 |
-| Monthly | The whole **previous** month | 1 Sep – 30 Sep 2026 |
+| Report        | Date range                               | Example (selected date 15 Oct 2026) |
+| ------------- | ---------------------------------------- | ----------------------------------- |
+| Daily         | The selected date                        | 15 Oct 2026                         |
+| Month-to-date | 1st of the month up to the selected date | 1 Oct – 15 Oct 2026                 |
+| Monthly       | The whole **previous** month             | 1 Sep – 30 Sep 2026                 |
 
 The daily report also lists each reading with its slot.
 
 ## 3. Optional (bonus) tasks, pick any
+
 Only after the required parts work. All of them are planned in `04-optional-features.md`:
 
 1. Pagination on `GET /readings` (`?page=1&limit=20`)
@@ -59,6 +63,7 @@ Only after the required parts work. All of them are planned in `04-optional-feat
 7. Doctor role: a doctor account that can view reports of patients assigned to them
 
 ## 4. Submission requirements
+
 - Public GitHub repository with **regular commits, not one big commit**
 - `README.md` with: how to install, how to set up the database, how to run server, client and tests
 - `.env.example` listing every variable needed (no real secrets)
@@ -69,27 +74,27 @@ Only after the required parts work. All of them are planned in `04-optional-feat
 
 ## 5. Scope tiers
 
-| Tier | What | When |
-|------|------|------|
-| **Tier 1 – Core** | Everything in section 2, plus seed, tests, README, `.env.example` | First. Must be solid before anything else |
-| **Tier 2 – Deployment** | Live app on free tiers (not required by Kenpath; chosen to stand out) | Right after the core checkpoint |
-| **Tier 3 – Optional** | The 7 bonus tasks, in the order given in `04-optional-features.md` | Only after Tier 1 and Tier 2. Each on its own branch |
+| Tier                    | What                                                                  | When                                                 |
+| ----------------------- | --------------------------------------------------------------------- | ---------------------------------------------------- |
+| **Tier 1 – Core**       | Everything in section 2, plus seed, tests, README, `.env.example`     | First. Must be solid before anything else            |
+| **Tier 2 – Deployment** | Live app on free tiers (not required by Kenpath; chosen to stand out) | Right after the core checkpoint                      |
+| **Tier 3 – Optional**   | The 7 bonus tasks, in the order given in `04-optional-features.md`    | Only after Tier 1 and Tier 2. Each on its own branch |
 
 ## 6. Decisions already made (do not reopen)
 
-| Topic | Decision |
-|-------|----------|
-| Language | Plain JavaScript (ES modules), no TypeScript |
-| Backend | Node.js (LTS), Express, raw `pg` with parameterised SQL, a migration tool (`node-pg-migrate` suggested) |
-| Frontend | React + Vite, `react-router-dom`, simple CSS (no heavy UI library, no Redux) |
-| Auth | bcrypt-hashed passwords, JWT sent in the `Authorization: Bearer` header |
-| Repo | Single repo named `sweety`, with `client/` and `server/` folders |
-| DB enforcement | Rules enforced in the **service layer and in the database** (unique constraint, CHECK constraint) |
-| Tests | Real PostgreSQL test database; Vitest (preferred, works for server and client) or Jest + Supertest on the server |
-| Deployment | Frontend on **Vercel**, API on **Render** (free web service), PostgreSQL on **Neon** (free). Redis on **Upstash** (free) for optionals |
-| Optionals in deployment | Redis cache and BullMQ run in the deployed app too, behind feature flags, with graceful fallback when Redis is absent |
-| Bonus order | Docker Compose → pagination → charts → frontend tests → Redis cache → BullMQ → Doctor role |
-| Git | Commit as you go; core on `main`; each optional on its own `feat/*` branch merged only when working and tested |
+| Topic                   | Decision                                                                                                                               |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Language                | Plain JavaScript (ES modules), no TypeScript                                                                                           |
+| Backend                 | Node.js (LTS), Express, raw `pg` with parameterised SQL, a migration tool (`node-pg-migrate` suggested)                                |
+| Frontend                | React + Vite, `react-router-dom`, simple CSS (no heavy UI library, no Redux)                                                           |
+| Auth                    | bcrypt-hashed passwords, JWT sent in the `Authorization: Bearer` header                                                                |
+| Repo                    | Single repo named `sweety`, with `client/` and `server/` folders                                                                       |
+| DB enforcement          | Rules enforced in the **service layer and in the database** (unique constraint, CHECK constraint)                                      |
+| Tests                   | Real PostgreSQL test database; Vitest (preferred, works for server and client) or Jest + Supertest on the server                       |
+| Deployment              | Frontend on **Vercel**, API on **Render** (free web service), PostgreSQL on **Neon** (free). Redis on **Upstash** (free) for optionals |
+| Optionals in deployment | Redis cache and BullMQ run in the deployed app too, behind feature flags, with graceful fallback when Redis is absent                  |
+| Bonus order             | Docker Compose → pagination → charts → frontend tests → Redis cache → BullMQ → Doctor role                                             |
+| Git                     | Commit as you go; core on `main`; each optional on its own `feat/*` branch merged only when working and tested                         |
 
 ## 7. Assumptions already decided (copy into README "Notes" and extend as you go)
 
@@ -104,4 +109,5 @@ Only after the required parts work. All of them are planned in `04-optional-feat
 9. A user's own data is protected by always filtering on the authenticated user id; accessing another user's reading returns 404.
 
 ## 8. Out of scope
+
 Password reset, email verification, social login, units other than mg/dl, notes/meal logging, mobile app, i18n, admin panel. Do not build these.

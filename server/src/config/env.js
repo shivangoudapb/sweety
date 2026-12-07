@@ -36,7 +36,9 @@ const env = Object.freeze({
   databaseUrl: requireEnv('DATABASE_URL', {
     testDefault: process.env.TEST_DATABASE_URL,
   }),
-  testDatabaseUrl: requireEnv('TEST_DATABASE_URL', { testDefault: 'postgres://localhost/sweety_test' }),
+  testDatabaseUrl: requireEnv('TEST_DATABASE_URL', {
+    testDefault: 'postgres://localhost/sweety_test',
+  }),
   jwtSecret: requireEnv('JWT_SECRET', { testDefault: 'test-jwt-secret-for-vitest-only' }),
   jwtExpiresIn: optionalEnv('JWT_EXPIRES_IN', '7d'),
   bcryptRounds: parseIntEnv('BCRYPT_ROUNDS', isTest ? 4 : 10),

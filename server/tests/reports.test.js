@@ -87,9 +87,7 @@ describe('Reports', () => {
     setTodayForTests(SELECTED);
     const { token } = await registerUser();
 
-    const res = await request(app)
-      .get('/api/reports/daily?date=2026-10-16')
-      .set(authHeader(token));
+    const res = await request(app).get('/api/reports/daily?date=2026-10-16').set(authHeader(token));
 
     expect(res.status).toBe(400);
     expect(res.body.error.message).toBe('Date cannot be in the future.');

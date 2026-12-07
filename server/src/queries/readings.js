@@ -32,10 +32,10 @@ export async function findReadingByUserDateSlot(userId, date, slot, { excludeId 
 }
 
 export async function findReadingByIdForUser(id, userId) {
-  const { rows } = await getPool().query(
-    `SELECT * FROM readings WHERE id = $1 AND user_id = $2`,
-    [id, userId],
-  );
+  const { rows } = await getPool().query(`SELECT * FROM readings WHERE id = $1 AND user_id = $2`, [
+    id,
+    userId,
+  ]);
   return rows[0] ?? null;
 }
 
@@ -79,10 +79,10 @@ export async function updateReading(client, id, { date, slot, value }) {
 }
 
 export async function deleteReading(id, userId) {
-  const result = await getPool().query(
-    `DELETE FROM readings WHERE id = $1 AND user_id = $2`,
-    [id, userId],
-  );
+  const result = await getPool().query(`DELETE FROM readings WHERE id = $1 AND user_id = $2`, [
+    id,
+    userId,
+  ]);
   return result.rowCount > 0;
 }
 

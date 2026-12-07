@@ -3,6 +3,7 @@
 **Gate:** do not start anything here until the **core checkpoint** in `03-implementation-plan.md` is met and `v1.0-core` is tagged.
 
 ## Ground rules for every optional feature
+
 - Work on its own branch `feat/<name>`; merge to `main` only when it works and its tests pass (no squash).
 - Keep the core behaviour unchanged. Optional features must not break core tests.
 - Update in the same branch: README (what it is, how to run/test it), `.env.example` files, tests, and `docs/progress.md`.
@@ -12,19 +13,20 @@
 
 ## Order
 
-| # | Branch | Feature | Rough effort |
-|---|--------|---------|--------------|
-| O1 | `feat/docker` | Docker Compose | small |
-| O2 | `feat/pagination` | Pagination on `GET /readings` | small |
-| O3 | `feat/charts` | Monthly line chart | small–medium |
-| O4 | `feat/frontend-tests` | React Testing Library tests for the reading form | small |
-| O5 | `feat/redis-cache` | Redis report caching | medium |
-| O6 | `feat/bullmq-reminders` | BullMQ daily reminder job | medium |
-| O7 | `feat/doctor-role` | Doctor role | largest |
+| #   | Branch                  | Feature                                          | Rough effort |
+| --- | ----------------------- | ------------------------------------------------ | ------------ |
+| O1  | `feat/docker`           | Docker Compose                                   | small        |
+| O2  | `feat/pagination`       | Pagination on `GET /readings`                    | small        |
+| O3  | `feat/charts`           | Monthly line chart                               | small–medium |
+| O4  | `feat/frontend-tests`   | React Testing Library tests for the reading form | small        |
+| O5  | `feat/redis-cache`      | Redis report caching                             | medium       |
+| O6  | `feat/bullmq-reminders` | BullMQ daily reminder job                        | medium       |
+| O7  | `feat/doctor-role`      | Doctor role                                      | largest      |
 
 ---
 
 ## O1 – Docker Compose
+
 **Goal:** `docker compose up` starts PostgreSQL (and the app) so a reviewer can run everything without installing Postgres.
 
 - `docker-compose.yml` at the repo root:
@@ -40,6 +42,7 @@
 - **Deployment impact:** none (Render/Vercel do not use compose).
 
 ## O2 – Pagination on `GET /api/readings`
+
 - Query params `page` (default 1) and `limit` (default 20, max 200; max is high enough for the chart to load one month, which is at most about 124 readings).
 - Keep the existing filters (`date`, `from`, `to`). Validate params; invalid values → 400 with a clear message.
 - Response keeps the `{ data: [...] }` envelope and adds `pagination: { page, limit, total, totalPages }`.
@@ -49,6 +52,7 @@
 - Tests: default page size, second page contents, `total`/`totalPages`, out-of-range page returns an empty `data`, invalid params rejected, user isolation still holds.
 
 ## O3 – Charts (line chart of readings over the month)
+
 - Use Recharts (`ResponsiveContainer`, `LineChart`).
 - Chart for the month of the selected date: x = date, y = value, one line per slot (4 series) or a single series with slot in the tooltip. Choose what reads best. Gaps (missing days) must not break the chart.
 - Optional: reference lines at sensible thresholds. Only add if they are clearly labelled and **not** presented as medical advice. If unsure, skip.
@@ -58,7 +62,9 @@
 - Tests: a small test for the data-shaping helper (readings → chart points).
 
 ## O4 – Frontend tests (React Testing Library)
+
 Tests for the **reading form** (Vitest + RTL + `@testing-library/user-event`, jsdom). Mock the API layer.
+
 - Renders all fields and the 4 slots with correct labels
 - Shows `Please enter a glucose value.` when submitted empty
 - Shows `Value must be between 40 and 600 mg/dl.` for 39, 601 and a non-whole number; accepts 40 and 600
@@ -69,6 +75,7 @@ Tests for the **reading form** (Vitest + RTL + `@testing-library/user-event`, js
 - Add `npm test` for the client and document it in the README.
 
 ## O5 – Redis caching of report results
+
 **Goal:** cache the three report responses; clear them when a reading changes.
 
 - Client: `ioredis` (works with Upstash over TLS using a `rediss://` URL).
@@ -82,6 +89,7 @@ Tests for the **reading form** (Vitest + RTL + `@testing-library/user-event`, js
 - README: how to enable locally (`docker compose --profile redis up`), env var, how it behaves when disabled.
 
 ## O6 – BullMQ daily reminder job
+
 **Goal:** a repeatable background job logs which users have fewer than 4 readings for the day (a "reminder log", no real notifications).
 
 - Library: `bullmq` + `ioredis` (BullMQ workers need `maxRetriesPerRequest: null` on their connection).
@@ -96,9 +104,11 @@ Tests for the **reading form** (Vitest + RTL + `@testing-library/user-event`, js
 - README: how to enable, the cron variable, how to trigger once, what the log looks like.
 
 ## O7 – Doctor role
+
 **Goal:** a doctor account can view reports of patients assigned to them. This is the largest optional feature; do it last.
 
 Design (adjust if something simpler works, keeping the consent idea):
+
 - Migration 00X: `users.role` (`patient` default, `doctor`), and `doctor_patients (doctor_id, patient_id, created_at, PRIMARY KEY (doctor_id, patient_id))`, both foreign keys cascading.
 - Registration: role selection (`patient` or `doctor`). Assumption to record in the README: roles are self-declared; no doctor verification.
 - **Assignment is patient-initiated (consent):** a patient enters their doctor's email in a small "My doctor" section to grant access, and can revoke it. This avoids any doctor being able to read arbitrary patients. A doctor sees only linked patients. (If time is very short, a seed-only assignment is an acceptable fallback; record it in the README.)
@@ -113,6 +123,7 @@ Design (adjust if something simpler works, keeping the consent idea):
 - Interaction with O5: if Redis caching is in place, cache keys use the **patient's** user id, so invalidation on the patient's changes already covers the doctor view.
 
 ## Extras (only if everything above is done and time remains)
+
 - A GitHub Actions workflow that runs lint and tests with a Postgres service container (adds a nice badge to the README).
 - Small accessibility and UX polish items noted during manual testing.
-Do not start any other new feature.
+  Do not start any other new feature.

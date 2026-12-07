@@ -29,10 +29,10 @@ _Last updated: 2025-12-07 (Phases 4–9 core backend + frontend)_
 
 ## Human-only tasks outstanding
 
-| Task | When |
-|------|------|
-| ~~Create empty GitHub repo~~ | Done |
-| ~~Local PostgreSQL~~ | Done via Docker (`sweety-postgres`) |
-| Neon / Render / Vercel accounts | Phase 11 |
-| Screenshots and demo recording | Phase 13 |
-| Submission email | Deadline Wed 9 Dec 2026 |
+| Task                            | When                                |
+| ------------------------------- | ----------------------------------- |
+| ~~Create empty GitHub repo~~    | Done                                |
+| ~~Local PostgreSQL~~            | Done via Docker (`sweety-postgres`) |
+| Neon / Render / Vercel accounts | Phase 11                            |
+| Screenshots and demo recording  | Phase 13                            |
+| Submission email                | Deadline Wed 9 Dec 2026             |

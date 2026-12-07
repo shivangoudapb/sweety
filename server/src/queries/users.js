@@ -11,10 +11,9 @@ export async function findUserByEmail(email) {
 }
 
 export async function findUserById(id) {
-  const { rows } = await getPool().query(
-    `SELECT ${USER_PUBLIC_COLUMNS} FROM users WHERE id = $1`,
-    [id],
-  );
+  const { rows } = await getPool().query(`SELECT ${USER_PUBLIC_COLUMNS} FROM users WHERE id = $1`, [
+    id,
+  ]);
   return rows[0] ?? null;
 }
 

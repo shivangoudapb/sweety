@@ -27,10 +27,9 @@ describe('Auth', () => {
   it('stores a bcrypt hash, not plain text', async () => {
     await request(app).post('/api/auth/register').send(validUser);
 
-    const { rows } = await getPool().query(
-      'SELECT password_hash FROM users WHERE email = $1',
-      [validUser.email],
-    );
+    const { rows } = await getPool().query('SELECT password_hash FROM users WHERE email = $1', [
+      validUser.email,
+    ]);
     expect(rows[0].password_hash).not.toBe(validUser.password);
     expect(rows[0].password_hash).toMatch(/^\$2[ab]\$/);
   });
@@ -97,9 +96,7 @@ describe('Auth', () => {
     const register = await request(app).post('/api/auth/register').send(validUser);
     const token = register.body.data.token;
 
-    const res = await request(app)
-      .get('/api/auth/me')
-      .set('Authorization', `Bearer ${token}`);
+    const res = await request(app).get('/api/auth/me').set('Authorization', `Bearer ${token}`);
 
     expect(res.status).toBe(200);
     expect(res.body.data.user.email).toBe(validUser.email);

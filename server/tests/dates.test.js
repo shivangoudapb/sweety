@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  dailyRange,
-  monthToDateRange,
-  previousMonthRange,
-} from '../src/utils/dates.js';
+import { dailyRange, monthToDateRange, previousMonthRange } from '../src/utils/dates.js';
 
 describe('date range helpers', () => {
   it('matches the brief example for 15 Oct 2026', () => {

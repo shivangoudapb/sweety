@@ -14,12 +14,12 @@ Browser ──► Vercel (React static build)
                          └──(optional bonuses)──► Upstash free Redis
 ```
 
-| Piece | Provider | Why | Free-tier facts to respect |
-|-------|----------|-----|----------------------------|
-| Frontend | Vercel (Hobby) | Static hosting, no sleeping, fast | Hobby plan is for personal, non-commercial use |
-| API | Render free Web Service | Easy Node hosting | Spins down after 15 minutes without traffic; waking takes about a minute; 750 free instance hours per workspace per month; filesystem is ephemeral; free background workers do not exist |
-| Database | **Neon** free | No expiry, 1 GB, no card. Render's own free Postgres **expires after 30 days**, which is why it is not used | Compute scales to zero after 5 minutes idle (first query after idle is slower); 1 GB storage cap |
-| Redis (optionals) | Upstash free | Permanent free tier | 256 MB and about 500K commands per month. Without a card on file, usage is capped rather than billed (verify) |
+| Piece             | Provider                | Why                                                                                                         | Free-tier facts to respect                                                                                                                                                               |
+| ----------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Frontend          | Vercel (Hobby)          | Static hosting, no sleeping, fast                                                                           | Hobby plan is for personal, non-commercial use                                                                                                                                           |
+| API               | Render free Web Service | Easy Node hosting                                                                                           | Spins down after 15 minutes without traffic; waking takes about a minute; 750 free instance hours per workspace per month; filesystem is ephemeral; free background workers do not exist |
+| Database          | **Neon** free           | No expiry, 1 GB, no card. Render's own free Postgres **expires after 30 days**, which is why it is not used | Compute scales to zero after 5 minutes idle (first query after idle is slower); 1 GB storage cap                                                                                         |
+| Redis (optionals) | Upstash free            | Permanent free tier                                                                                         | 256 MB and about 500K commands per month. Without a card on file, usage is capped rather than billed (verify)                                                                            |
 
 ## 2. Division of work
 
@@ -30,12 +30,14 @@ Browser ──► Vercel (React static build)
 ## 3. Step-by-step
 
 ### 3.1 Neon (database)
+
 1. Human creates a Neon project (choose a region near the Render region; Singapore or the closest available).
 2. Copy the connection string (with `sslmode=require`; the pooled `-pooler` host is fine for this app).
 3. Run migrations against it **from the local machine**: `DATABASE_URL=<neon-url> npm run migrate` (in `server/`).
 4. Run the seed once the same way (`npm run seed`) so the demo account exists on the live site.
 
 ### 3.2 Render (API)
+
 - New **Web Service** from the GitHub repo. Root directory `server`. Runtime Node. Region close to Neon.
 - Build command: `npm install` (or `npm ci`). Start command: a script that runs migrations then starts the server (for example `npm run start:prod` = migrate then `node src/server.js`). Migrations must be idempotent. (If a pre-deploy command is unavailable on the free plan, this chaining is the fallback.)
 - Environment variables: `NODE_ENV=production`, `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `BCRYPT_ROUNDS`, `CLIENT_ORIGIN` (the Vercel production URL; add a custom domain or preview URL only if needed), `APP_TIMEZONE`. Optionals: `REDIS_URL`, `ENABLE_JOBS`, `REMINDER_CRON`.
@@ -44,6 +46,7 @@ Browser ──► Vercel (React static build)
 - Do not store anything on local disk.
 
 ### 3.3 Vercel (frontend)
+
 - Import the repo. Root directory `client`. Framework preset Vite. Build `npm run build`, output `dist`.
 - Env var: `VITE_API_URL=https://<render-service>.onrender.com/api`.
 - `client/vercel.json` with an SPA rewrite so deep links and page reloads on `/login` etc. work:
@@ -53,6 +56,7 @@ Browser ──► Vercel (React static build)
 - After the first deploy, put the final Vercel URL into Render's `CLIENT_ORIGIN` and redeploy the API.
 
 ### 3.4 Authentication across domains
+
 JWT in the `Authorization` header; no cookies, so no cross-site cookie problems. Only CORS needs to allow the Vercel origin (and `Authorization`, `Content-Type` headers, and preflight `OPTIONS`).
 
 ## 4. Cold start and keep-warm
@@ -74,6 +78,7 @@ Applies after O5/O6 are merged. All behaviour is behind flags and degrades grace
 - **Docker (O1):** local/reviewer convenience only; nothing to deploy.
 
 ## 6. Verification checklist after every deploy
+
 - [ ] `GET <api>/api/health` returns `ok`
 - [ ] Register a new user on the live site, log in, reload the page (session restored)
 - [ ] Add readings and trigger each of the five validation errors, and see the exact messages in the UI
@@ -85,9 +90,11 @@ Applies after O5/O6 are merged. All behaviour is behind flags and degrades grace
 - [ ] After merging optionals: cache MISS/HIT behaves, jobs log (if enabled), Upstash usage looks sane
 
 ## 7. README additions for deployment
+
 Live frontend URL, live API health URL, demo credentials, a note about the cold start (first load can take up to a minute), a short "How it is deployed" section (Vercel + Render + Neon, plus Upstash if used), and the env var table for production. Never include real secrets.
 
 ## 8. Fallbacks
+
 - If Render's free tier is blocked or unavailable, ask the human before switching providers. Do not introduce a paid service.
 - If Neon becomes unavailable, Supabase free is the alternative (smaller storage, may pause when idle); tell the human first.
 - Reliability beats features: if an optional feature endangers the live app, disable it via its flag and document it.

@@ -13,15 +13,15 @@ Sweety is a blood glucose tracker (Node.js + Express + PostgreSQL + React), buil
 
 ## Read in this order
 
-| # | File | What it is |
-|---|------|------------|
-| 1 | `docs/00-overview.md` | The assignment (source of truth), scope tiers, decisions already made |
-| 2 | `docs/01-rules.md` | Binding working rules: git, scope, code, security, tests |
-| 3 | `docs/02-architecture.md` | Stack, folder layout, DB schema, API contract, frontend layout |
-| 4 | `docs/03-implementation-plan.md` | Phased plan for the **required** scope. Follow in order |
-| 5 | `docs/04-optional-features.md` | Bonus tasks. **Do not start before the core checkpoint** |
-| 6 | `docs/05-deployment.md` | Free-tier deployment plan (Vercel + Render + Neon, optional Upstash) |
-| 7 | `docs/06-testing-and-submission.md` | Test plan, README requirements, seed, screenshots, submission checklist |
+| #   | File                                | What it is                                                              |
+| --- | ----------------------------------- | ----------------------------------------------------------------------- |
+| 1   | `docs/00-overview.md`               | The assignment (source of truth), scope tiers, decisions already made   |
+| 2   | `docs/01-rules.md`                  | Binding working rules: git, scope, code, security, tests                |
+| 3   | `docs/02-architecture.md`           | Stack, folder layout, DB schema, API contract, frontend layout          |
+| 4   | `docs/03-implementation-plan.md`    | Phased plan for the **required** scope. Follow in order                 |
+| 5   | `docs/04-optional-features.md`      | Bonus tasks. **Do not start before the core checkpoint**                |
+| 6   | `docs/05-deployment.md`             | Free-tier deployment plan (Vercel + Render + Neon, optional Upstash)    |
+| 7   | `docs/06-testing-and-submission.md` | Test plan, README requirements, seed, screenshots, submission checklist |
 
 ## The rules that matter most (full list in `docs/01-rules.md`)
 

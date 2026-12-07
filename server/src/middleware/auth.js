@@ -5,9 +5,7 @@ import { AppError } from '../utils/errors.js';
 export function requireAuth(req, _res, next) {
   const header = req.headers.authorization;
   if (!header?.startsWith('Bearer ')) {
-    return next(
-      new AppError('Unauthorized.', { statusCode: 401, code: 'UNAUTHORIZED' }),
-    );
+    return next(new AppError('Unauthorized.', { statusCode: 401, code: 'UNAUTHORIZED' }));
   }
 
   try {

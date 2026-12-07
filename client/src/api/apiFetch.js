@@ -37,7 +37,9 @@ export async function apiFetch(path, options = {}) {
     });
   } catch (err) {
     if (err.name === 'AbortError') {
-      throw new ApiError('The server is taking longer than usual. It may be waking up — please wait and try again.');
+      throw new ApiError(
+        'The server is taking longer than usual. It may be waking up — please wait and try again.',
+      );
     }
     throw new ApiError('Could not reach the server. Check your connection and try again.');
   } finally {

@@ -5,6 +5,7 @@
 **Principle:** a few meaningful tests that prove the rules, not coverage theatre.
 
 ### Server (required)
+
 - Runner: Vitest (preferred) or Jest, plus Supertest, against a **real PostgreSQL test database** (`TEST_DATABASE_URL`).
 - Safety guard: refuse to run if the database name does not contain `test` or if `NODE_ENV` is not `test`.
 - Setup: run migrations once before the suite, clean tables between tests (truncate with restart identity), use a low `BCRYPT_ROUNDS`.
@@ -12,6 +13,7 @@
 - Folders: unit tests for pure helpers (dates, ranges, slots), integration tests through Supertest for auth, readings and reports.
 
 Must-have test list (also in the plan phases):
+
 1. Auth: register, duplicate email, invalid input, password stored hashed, login success/failure, 401 without token, no `password_hash` leakage
 2. Readings validation: exact message for each of the five rules, boundaries (39/40/600/601), non-integer, today OK / tomorrow rejected
 3. Readings behaviour: CRUD, edit does not conflict with itself, edit into an occupied slot rejected, 5th reading rejected, delete frees the slot
@@ -19,10 +21,12 @@ Must-have test list (also in the plan phases):
 5. Reports: range helpers (including the brief's 15 Oct 2026 example, 1st-of-month, January rollover, leap February), stats and 1-decimal rounding, empty state, slot ordering in the daily report
 
 ### Client
+
 - Required scope: none mandatory (a simple, manually verified UI is acceptable).
 - Optional O4 adds React Testing Library tests for the reading form.
 
 ### Commands (document exactly these or equivalents in the README)
+
 - Server: `cd server && npm test`
 - Client (after O4): `cd client && npm test`
 - Root: `npm test` runs everything available
@@ -73,6 +77,7 @@ Create `docs/screenshots/` and embed the best images in the README.
 Suggested screenshots: login/register; dashboard with readings; each validation error (at least the duplicate slot and the future date); the three reports with data; an empty-state report for a fresh user; (optionals) chart, paginated list, doctor view, Docker running.
 
 **Suggested 2–3 minute recording script** (agent should hand this to the human at the end):
+
 1. (10 s) Land on the live app; mention the stack in one sentence
 2. (20 s) Register a new user and log in
 3. (40 s) Add readings; show the validation errors: missing value, 39 and 601, future date, duplicate slot, fifth reading
@@ -85,6 +90,7 @@ Suggested screenshots: login/register; dashboard with readings; each validation 
 ## 5. Final submission checklist
 
 **Repo**
+
 - [ ] Public GitHub repository named `sweety`, regular commit history on `main` (and merged feature branches)
 - [ ] No secrets or `.env` files committed (check history too)
 - [ ] `.env.example` files complete; every variable is in the README table
@@ -94,12 +100,14 @@ Suggested screenshots: login/register; dashboard with readings; each validation 
 - [ ] Lint passes; no debug leftovers; no unused dependencies
 
 **App**
+
 - [ ] All required features work, locally and on the deployed app
 - [ ] All five validation messages appear in the UI
 - [ ] Live deployment verified with the checklist in `05-deployment.md` after the final merge
 - [ ] Optional features that are merged are documented and work; unfinished ones are **not** on `main`
 
 **Deliverables**
+
 - [ ] Screenshots and/or 2–3 minute recording ready (upload somewhere shareable, or attach if small)
 - [ ] Keep-warm pinger decision made for the review period
 
@@ -121,4 +129,5 @@ Suggested email text:
 > Shivangouda
 
 ## 6. What the agent hands the human at the very end
+
 A short message with: what was built, how to run and test it, the live URLs, a list of any assumptions/deviations, the remaining **human-only** tasks (screenshots, recording, keep-warm decision, sending the email), and anything unfinished.

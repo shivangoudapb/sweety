@@ -24,9 +24,7 @@ describe('Readings', () => {
       value: 95,
     });
 
-    const list = await request(app)
-      .get(`/api/readings?date=${TODAY}`)
-      .set(authHeader(token));
+    const list = await request(app).get(`/api/readings?date=${TODAY}`).set(authHeader(token));
     expect(list.status).toBe(200);
     expect(list.body.data).toHaveLength(1);
   });
@@ -49,7 +47,9 @@ describe('Readings', () => {
 
     await createReading(token, reading({ slot: 'morning' }));
     const dup = await createReading(token, reading({ slot: 'morning', value: 98 }));
-    expect(dup.body.error.message).toBe('You already have a Morning (fasting) reading for this date.');
+    expect(dup.body.error.message).toBe(
+      'You already have a Morning (fasting) reading for this date.',
+    );
 
     await createReading(token, reading({ slot: 'after_lunch', value: 120 }));
     const dupLunch = await createReading(token, reading({ slot: 'after_lunch', value: 121 }));
@@ -71,8 +71,9 @@ describe('Readings', () => {
     const { token } = await registerUser();
 
     expect((await createReading(token, reading({ value: 40 }))).status).toBe(201);
-    expect((await createReading(token, reading({ slot: 'after_breakfast', value: 600 }))).status)
-      .toBe(201);
+    expect(
+      (await createReading(token, reading({ slot: 'after_breakfast', value: 600 }))).status,
+    ).toBe(201);
   });
 
   it('updates, avoids self-duplicate, and enforces slot conflicts', async () => {
@@ -151,11 +152,8 @@ describe('Readings', () => {
     ).toBe(404);
 
     expect(
-      (
-        await request(app)
-          .delete(`/api/readings/${created.body.data.id}`)
-          .set(authHeader(b.token))
-      ).status,
+      (await request(app).delete(`/api/readings/${created.body.data.id}`).set(authHeader(b.token)))
+        .status,
     ).toBe(404);
   });
 });
