@@ -11,11 +11,12 @@ _Last updated: 2025-12-07 (Phase 1 in progress)_
 - **Local DB:** Docker container `sweety-postgres` (Postgres 16) with `sweety` + `sweety_test`
 - `server/.env` created locally (gitignored) — not on GitHub
 - Phase 1: env config, pool, migration 001, Express app, `GET /api/health`, Vitest + Supertest
-- Phase 2: register, login, `/auth/me`, JWT middleware, rate limiting, auth tests (9 tests total)
+- Phase 2: register, login, `/auth/me`, JWT middleware, rate limiting
+- Phase 3: readings CRUD, five validation rules, user isolation (16 tests total)
 
 ## Next
 
-- Phase 3 – Readings CRUD with validation
+- Phase 4 – Reports
 
 ## Open assumptions
 
