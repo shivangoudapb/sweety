@@ -1,7 +1,16 @@
 import { apiFetch } from './apiFetch.js';
+import { apiFetchEnvelope } from './apiEnvelope.js';
 
 export function fetchReadings(date) {
   return apiFetch(`/readings?date=${encodeURIComponent(date)}`);
+}
+
+export function fetchReadingsPage({ page = 1, limit = 20 } = {}) {
+  const params = new URLSearchParams({
+    page: String(page),
+    limit: String(limit),
+  });
+  return apiFetchEnvelope(`/readings?${params}`);
 }
 
 export function createReading(payload) {

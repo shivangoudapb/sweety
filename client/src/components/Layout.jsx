@@ -21,6 +21,8 @@ export function Layout({ children }) {
       <main className="app-main">{children}</main>
       <footer className="app-footer">
         <Link to="/">Dashboard</Link>
+        <span aria-hidden="true"> · </span>
+        <Link to="/readings">All readings</Link>
       </footer>
     </div>
   );

@@ -6,8 +6,8 @@ export async function create(req, res) {
 }
 
 export async function list(req, res) {
-  const readings = await readingsService.listReadings(req.user.id, req.query);
-  res.status(200).json({ data: readings });
+  const result = await readingsService.listReadings(req.user.id, req.query);
+  res.status(200).json({ data: result.readings, pagination: result.pagination });
 }
 
 export async function update(req, res) {

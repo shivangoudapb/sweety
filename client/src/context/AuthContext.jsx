@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { setUnauthorizedHandler } from '../api/apiFetch.js';
+import { setUnauthorizedHandler as setEnvelopeUnauthorized } from '../api/apiEnvelope.js';
 import * as authApi from '../api/auth.js';
 
 const AuthContext = createContext(null);
@@ -15,6 +16,7 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     setUnauthorizedHandler(logout);
+    setEnvelopeUnauthorized(logout);
   }, [logout]);
 
   useEffect(() => {

@@ -27,6 +27,12 @@ describe('Readings', () => {
     const list = await request(app).get(`/api/readings?date=${TODAY}`).set(authHeader(token));
     expect(list.status).toBe(200);
     expect(list.body.data).toHaveLength(1);
+    expect(list.body.pagination).toEqual({
+      page: 1,
+      limit: 20,
+      total: 1,
+      totalPages: 1,
+    });
   });
 
   it('enforces exact validation messages', async () => {

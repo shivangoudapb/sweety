@@ -24,13 +24,12 @@ The API runs on Render’s **free tier**: the first request after idle can take 
 - Server-side validation with the brief’s exact error messages (shown in the UI)
 - Daily, month-to-date, and monthly reports
 - Idempotent seed script with demo data
-- **27 server tests** (auth, readings, reports, date helpers)
+- **32 server tests** (auth, readings, reports, pagination, date helpers)
 
 ### Optional (bonus)
 
-- **O1 – Docker Compose:** full stack with Postgres (+ optional Redis profile) — see [Docker](#docker-compose)
-
-_Completed optionals are listed here as they are merged._
+- **O1 – Docker Compose** — see [Docker Compose](#docker-compose)
+- **O2 – Pagination** on `GET /api/readings` (`page`, `limit`, max 200); UI at [/readings](https://sweety-mocha.vercel.app/readings) (after deploy)
 
 ## Tech stack
 
@@ -367,7 +366,7 @@ Base path: `/api`. Full contract: [docs/02-architecture.md](docs/02-architecture
 | POST   | `/auth/login`            | No                             |
 | GET    | `/auth/me`               | Yes                            |
 | POST   | `/readings`              | Yes                            |
-| GET    | `/readings`              | Yes (`?date=` or `?from=&to=`) |
+| GET    | `/readings`              | Yes (`?date=` or `?from=&to=`; `page` default 1, `limit` default 20 max 200). Response includes `pagination` |
 | PUT    | `/readings/:id`          | Yes                            |
 | DELETE | `/readings/:id`          | Yes                            |
 | GET    | `/reports/daily`         | Yes (`?date=`)                 |

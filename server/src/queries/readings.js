@@ -39,20 +39,58 @@ export async function findReadingByIdForUser(id, userId) {
   return rows[0] ?? null;
 }
 
-export async function listReadingsForUser(userId, { date, from, to } = {}) {
+const SLOT_ORDER_SQL = `CASE slot
+  WHEN 'morning' THEN 1
+  WHEN 'after_breakfast' THEN 2
+  WHEN 'after_lunch' THEN 3
+  WHEN 'after_dinner' THEN 4
+  ELSE 5
+END`;
+
+function buildUserReadingsFilter(userId, { date, from, to } = {}) {
   const params = [userId];
-  let sql = `SELECT * FROM readings WHERE user_id = $1`;
+  let where = 'WHERE user_id = $1';
 
   if (date) {
     params.push(date);
-    sql += ` AND reading_date = $2`;
+    where += ` AND reading_date = $2`;
   } else if (from && to) {
     params.push(from, to);
-    sql += ` AND reading_date BETWEEN $2 AND $3`;
+    where += ` AND reading_date BETWEEN $2 AND $3`;
   }
 
+  return { where, params };
+}
+
+export async function listReadingsForUser(userId, { date, from, to } = {}) {
+  const { where, params } = buildUserReadingsFilter(userId, { date, from, to });
+  const sql = `SELECT * FROM readings ${where}`;
   const { rows } = await getPool().query(sql, params);
   return sortReadings(rows);
+}
+
+export async function countUserReadings(userId, filters) {
+  const { where, params } = buildUserReadingsFilter(userId, filters);
+  const { rows } = await getPool().query(
+    `SELECT COUNT(*)::int AS count FROM readings ${where}`,
+    params,
+  );
+  return rows[0].count;
+}
+
+export async function listReadingsForUserPaginated(userId, filters, { page, limit }) {
+  const { where, params } = buildUserReadingsFilter(userId, filters);
+  const offset = (page - 1) * limit;
+  params.push(limit, offset);
+  const limitIdx = params.length - 1;
+  const offsetIdx = params.length;
+  const sql = `
+    SELECT * FROM readings
+    ${where}
+    ORDER BY reading_date DESC, ${SLOT_ORDER_SQL} ASC
+    LIMIT $${limitIdx} OFFSET $${offsetIdx}`;
+  const { rows } = await getPool().query(sql, params);
+  return rows;
 }
 
 export async function insertReading(client, { userId, date, slot, value }) {

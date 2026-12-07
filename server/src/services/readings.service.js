@@ -1,11 +1,12 @@
 import { getPool } from '../db/pool.js';
 import {
   countReadingsForDate,
+  countUserReadings,
   deleteReading,
   findReadingByIdForUser,
   findReadingByUserDateSlot,
   insertReading,
-  listReadingsForUser,
+  listReadingsForUserPaginated,
   updateReading,
 } from '../queries/readings.js';
 import { getSlotLabel, isValidSlot } from '../utils/slots.js';
@@ -177,8 +178,36 @@ export async function listReadings(userId, query) {
     });
   }
 
-  const rows = await listReadingsForUser(userId, { date, from, to });
-  return rows.map(toApiReading);
+  const page = parsePaginationInt(query.page, 'page', { defaultValue: 1, min: 1 });
+  const limit = parsePaginationInt(query.limit, 'limit', {
+    defaultValue: 20,
+    min: 1,
+    max: 200,
+  });
+
+  const filters = { date, from, to };
+  const total = await countUserReadings(userId, filters);
+  const totalPages = total === 0 ? 0 : Math.ceil(total / limit);
+
+  const rows = await listReadingsForUserPaginated(userId, filters, { page, limit });
+
+  return {
+    readings: rows.map(toApiReading),
+    pagination: { page, limit, total, totalPages },
+  };
+}
+
+function parsePaginationInt(raw, field, { defaultValue, min, max }) {
+  const value = raw === undefined || raw === '' ? String(defaultValue) : String(raw).trim();
+  const n = Number(value);
+  if (!Number.isInteger(n) || n < min || (max !== undefined && n > max)) {
+    throw new AppError(`Invalid ${field}.`, {
+      statusCode: 400,
+      code: 'VALIDATION_ERROR',
+      field,
+    });
+  }
+  return n;
 }
 
 export async function updateReadingForUser(userId, id, body) {
