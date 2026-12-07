@@ -33,3 +33,24 @@ SELECT '1733570000000_initial-schema', NOW()
 WHERE NOT EXISTS (
   SELECT 1 FROM pgmigrations WHERE name = '1733570000000_initial-schema'
 );
+
+ALTER TABLE users
+  ADD COLUMN IF NOT EXISTS role VARCHAR(20) NOT NULL DEFAULT 'patient';
+ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;
+ALTER TABLE users
+  ADD CONSTRAINT users_role_check CHECK (role IN ('patient', 'doctor'));
+
+CREATE TABLE IF NOT EXISTS doctor_patients (
+  doctor_id   INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  patient_id  INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (doctor_id, patient_id),
+  CONSTRAINT doctor_patients_patient_unique UNIQUE (patient_id),
+  CONSTRAINT doctor_patients_roles_check CHECK (doctor_id <> patient_id)
+);
+
+INSERT INTO pgmigrations (name, run_on)
+SELECT '1733680000000_doctor-role', NOW()
+WHERE NOT EXISTS (
+  SELECT 1 FROM pgmigrations WHERE name = '1733680000000_doctor-role'
+);

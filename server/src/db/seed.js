@@ -7,6 +7,9 @@ import { getToday, lastDayOfMonth, previousMonthRange, startOfMonth } from '../u
 const DEMO_EMAIL = 'demo@example.com';
 const DEMO_PASSWORD = 'Demo@1234';
 const DEMO_NAME = 'Demo Patient';
+const DEMO_DOCTOR_EMAIL = 'doctor@example.com';
+const DEMO_DOCTOR_PASSWORD = 'Doctor@1234';
+const DEMO_DOCTOR_NAME = 'Demo Doctor';
 
 const SLOTS = ['morning', 'after_breakfast', 'after_lunch', 'after_dinner'];
 
@@ -49,15 +52,15 @@ function valueForSlot(slot, dayIndex) {
   return Math.min(600, base[slot] + bump + (slot === 'morning' ? 0 : 8));
 }
 
-async function ensureDemoUser(pool) {
-  const hash = await bcrypt.hash(DEMO_PASSWORD, env.bcryptRounds);
+async function ensureUser(pool, { name, email, password, role }) {
+  const hash = await bcrypt.hash(password, env.bcryptRounds);
   const { rows } = await pool.query(
-    `INSERT INTO users (name, email, password_hash)
-     VALUES ($1, $2, $3)
+    `INSERT INTO users (name, email, password_hash, role)
+     VALUES ($1, $2, $3, $4)
      ON CONFLICT ((lower(email))) DO UPDATE
-       SET name = EXCLUDED.name
+       SET name = EXCLUDED.name, role = EXCLUDED.role
      RETURNING id`,
-    [DEMO_NAME, DEMO_EMAIL.toLowerCase(), hash],
+    [name, email.toLowerCase(), hash, role],
   );
   return rows[0].id;
 }
@@ -65,7 +68,23 @@ async function ensureDemoUser(pool) {
 async function main() {
   const pool = getPool();
   const today = getToday();
-  const userId = await ensureDemoUser(pool);
+  const userId = await ensureUser(pool, {
+    name: DEMO_NAME,
+    email: DEMO_EMAIL,
+    password: DEMO_PASSWORD,
+    role: 'patient',
+  });
+  const doctorId = await ensureUser(pool, {
+    name: DEMO_DOCTOR_NAME,
+    email: DEMO_DOCTOR_EMAIL,
+    password: DEMO_DOCTOR_PASSWORD,
+    role: 'doctor',
+  });
+  await pool.query(
+    `INSERT INTO doctor_patients (doctor_id, patient_id) VALUES ($1, $2)
+     ON CONFLICT (patient_id) DO UPDATE SET doctor_id = EXCLUDED.doctor_id`,
+    [doctorId, userId],
+  );
 
   await pool.query('DELETE FROM readings WHERE user_id = $1', [userId]);
 
@@ -103,7 +122,7 @@ async function main() {
   );
 
   console.log(
-    `Seed complete for ${DEMO_EMAIL} (${DEMO_NAME}): ${count}+ readings through ${today}.`,
+    `Seed complete: patient ${DEMO_EMAIL}, doctor ${DEMO_DOCTOR_EMAIL}, ${count}+ readings through ${today}.`,
   );
   await closePool();
 }

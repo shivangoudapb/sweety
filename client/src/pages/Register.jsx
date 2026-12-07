@@ -7,7 +7,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: '', email: '', password: '' });
+  const [form, setForm] = useState({ name: '', email: '', password: '', role: 'patient' });
   const [fieldError, setFieldError] = useState({});
   const [banner, setBanner] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -28,12 +28,13 @@ export default function Register() {
 
     setSubmitting(true);
     try {
-      await register({
+      const user = await register({
         name: form.name.trim(),
         email: form.email.trim(),
         password: form.password,
+        role: form.role,
       });
-      navigate('/');
+      navigate(user.role === 'doctor' ? '/doctor' : '/');
     } catch (err) {
       if (err instanceof ApiError && err.field) {
         setFieldError({ [err.field]: err.message });
@@ -81,6 +82,29 @@ export default function Register() {
               <span className="field-error">{fieldError.password}</span>
             ) : null}
           </label>
+          <fieldset className="role-fieldset">
+            <legend>Account type</legend>
+            <label className="radio-inline">
+              <input
+                type="radio"
+                name="role"
+                value="patient"
+                checked={form.role === 'patient'}
+                onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))}
+              />
+              Patient
+            </label>
+            <label className="radio-inline">
+              <input
+                type="radio"
+                name="role"
+                value="doctor"
+                checked={form.role === 'doctor'}
+                onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))}
+              />
+              Doctor
+            </label>
+          </fieldset>
           <button type="submit" className="btn btn-primary" disabled={submitting}>
             {submitting ? 'Creating account…' : 'Register'}
           </button>

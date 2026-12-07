@@ -20,9 +20,15 @@ export function Layout({ children }) {
       </header>
       <main className="app-main">{children}</main>
       <footer className="app-footer">
-        <Link to="/">Dashboard</Link>
-        <span aria-hidden="true"> · </span>
-        <Link to="/readings">All readings</Link>
+        {user?.role === 'doctor' ? (
+          <Link to="/doctor">Patients</Link>
+        ) : (
+          <>
+            <Link to="/">Dashboard</Link>
+            <span aria-hidden="true"> · </span>
+            <Link to="/readings">All readings</Link>
+          </>
+        )}
       </footer>
     </div>
   );

@@ -13,18 +13,21 @@ function toPublicUser(row) {
     id: row.id,
     name: row.name,
     email: row.email,
+    role: row.role ?? 'patient',
   };
 }
 
-export async function register({ name, email, password }) {
+export async function register({ name, email, password, role = 'patient' }) {
   const normalizedEmail = email.toLowerCase();
   const passwordHash = await bcrypt.hash(password, env.bcryptRounds);
+  const safeRole = role === 'doctor' ? 'doctor' : 'patient';
 
   try {
     const user = await createUser({
       name,
       email: normalizedEmail,
       passwordHash,
+      role: safeRole,
     });
     const token = signToken(user.id);
     return { user: toPublicUser(user), token };

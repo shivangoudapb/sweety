@@ -9,6 +9,7 @@ export async function registerUser(overrides = {}) {
     name: 'Test User',
     email: `user${counter}@example.com`,
     password: 'Secret123',
+    role: 'patient',
     ...overrides,
   };
   const res = await request(app).post('/api/auth/register').send(payload);

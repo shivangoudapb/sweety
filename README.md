@@ -9,7 +9,7 @@ A small web app for diabetes patients to record up to four blood glucose reading
 | **API health**   | [https://sweety-api-3ct1.onrender.com/api/health](https://sweety-api-3ct1.onrender.com/api/health) |
 | **Source**       | [https://github.com/shivangoudapb/sweety](https://github.com/shivangoudapb/sweety)                 |
 
-**Demo login (seeded on production):** `demo@example.com` / `Demo@1234` — dev-only credentials; change if you fork this repo.
+**Demo logins (seeded on production):** patient `demo@example.com` / `Demo@1234`; doctor `doctor@example.com` / `Doctor@1234` (linked to the demo patient). Dev-only — change if you fork this repo.
 
 The API runs on Render’s **free tier**: the first request after idle can take **up to about a minute**; the UI shows a short “server waking up” message.
 
@@ -24,7 +24,7 @@ The API runs on Render’s **free tier**: the first request after idle can take 
 - Server-side validation with the brief’s exact error messages (shown in the UI)
 - Daily, month-to-date, and monthly reports
 - Idempotent seed script with demo data
-- **41 server tests** (auth, readings, reports, pagination, cache, reminders, date helpers)
+- **47 server tests** (auth, readings, reports, pagination, cache, reminders, doctor role, date helpers)
 
 ### Optional (bonus)
 
@@ -34,6 +34,7 @@ The API runs on Render’s **free tier**: the first request after idle can take 
 - **O4 – Frontend tests** — Vitest + React Testing Library for the reading form (`cd client && npm test`)
 - **O5 – Redis report cache** — optional `REDIS_URL`; report APIs send `X-Cache: HIT|MISS` when enabled; invalidated on reading changes
 - **O6 – Reminder job** — optional BullMQ scan logs users under 4 readings for today (`ENABLE_JOBS=true` + `REDIS_URL`); manual `npm run job:reminders` in `server/`
+- **O7 – Doctor role** — self-declared doctor/patient at registration; patients link a doctor by email; doctors view linked patients’ reports (read-only)
 
 ## Tech stack
 
@@ -476,11 +477,13 @@ Add PNGs under `docs/screenshots/` (login, dashboard, validation errors, reports
 6. Emails are case-insensitive; duplicate registration returns 409.
 7. JWT is stored in `localStorage`.
 8. Accessing another user’s reading by id returns **404** (not 403).
+9. **Doctor role (O7):** roles are self-declared at registration; there is no verification. Patients choose which doctor email to link (one doctor at a time).
 
 ### Deviations
 
 1. **Neon migrate from my PC:** local DNS could not resolve the Neon host (`ENOTFOUND`); schema/seed run on Render via `npm run start:prod` instead of `npm run migrate` on the laptop.
 2. **`TEST_DATABASE_URL` on Render:** was briefly required by mistake; fixed so production only needs `DATABASE_URL` (see commit `fix(server): do not require TEST_DATABASE_URL in production`).
+3. **`ENABLE_JOBS` on Render:** left unset in production after a failed deploy when enabled; O6 is demonstrated locally via `npm run job:reminders`.
 
 ### What I would improve with more time
 

@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import * as readingsApi from '../api/readings.js';
 import * as reportsApi from '../api/reports.js';
 import { Layout } from '../components/Layout.jsx';
+import { MyDoctorSection } from '../components/MyDoctorSection.jsx';
 import { ReadingForm } from '../components/ReadingForm.jsx';
 import { ReadingList } from '../components/ReadingList.jsx';
 import { ReportCard } from '../components/ReportCard.jsx';
@@ -147,6 +148,8 @@ export default function Dashboard() {
       >
         <MonthlyReadingsChart key={chartRefreshKey} selectedDate={selectedDate} />
       </Suspense>
+
+      <MyDoctorSection />
 
       <section className="reports-section">
         <h2>Reports</h2>

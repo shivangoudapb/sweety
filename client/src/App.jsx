@@ -1,10 +1,17 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from './components/ProtectedRoute.jsx';
 import { useAuth } from './context/AuthContext.jsx';
+import { DoctorOnly } from './components/RoleRoute.jsx';
 import AllReadings from './pages/AllReadings.jsx';
-import Dashboard from './pages/Dashboard.jsx';
+import DoctorDashboard from './pages/DoctorDashboard.jsx';
+import DoctorPatient from './pages/DoctorPatient.jsx';
+import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
+
+function homePathFor(user) {
+  return user?.role === 'doctor' ? '/doctor' : '/';
+}
 
 function PublicOnly({ children }) {
   const { user, loading } = useAuth();
@@ -12,7 +19,7 @@ function PublicOnly({ children }) {
     return <p className="page-loading">Loading…</p>;
   }
   if (user) {
-    return <Navigate to="/" replace />;
+    return <Navigate to={homePathFor(user)} replace />;
   }
   return children;
 }
@@ -40,7 +47,27 @@ export default function App() {
         path="/"
         element={
           <ProtectedRoute>
-            <Dashboard />
+            <Home />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/doctor"
+        element={
+          <ProtectedRoute>
+            <DoctorOnly>
+              <DoctorDashboard />
+            </DoctorOnly>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/doctor/patients/:patientId"
+        element={
+          <ProtectedRoute>
+            <DoctorOnly>
+              <DoctorPatient />
+            </DoctorOnly>
           </ProtectedRoute>
         }
       />

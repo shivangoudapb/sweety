@@ -1,23 +1,21 @@
 # Progress
 
-_Last updated: 2025-12-07 (Phase 11 complete — core checkpoint)_
+_Last updated: 2025-12-07 (optionals O1–O7 complete on branch)_
 
 ## Done
 
-- Phases 0–10: core app, tests (27), README, architecture docs
-- **Phase 11 – Deploy:** Neon + Render (`sweety-api-3ct1`) + Vercel (`sweety-mocha`); health OK; demo user on production
+- Phases 0–11: core app, tests, README, architecture docs, deploy
 - Repo: https://github.com/shivangoudapb/sweety
+- **Optional O1–O7:** Docker, pagination, charts, frontend tests, Redis report cache, BullMQ reminders (code complete; `ENABLE_JOBS` left off Render in prod), doctor role
 
 ## Core checkpoint
 
-- [x] Required features work locally and on deployed app (user verified through step 3)
-- [ ] Tag `v1.0-core` on `main` after final live smoke test + screenshots planned
-- [x] README + `.env.example` + seed
+- [x] Required features work locally and on deployed app
+- [ ] Tag `v1.0-core` on `main` (optional)
+- [x] README + `.env.example` + seed (patient + doctor)
 - [ ] Submission: screenshots, recording, email (Phase 13)
 
-## Optional features (order from `04-optional-features.md`)
-
-Work on `feat/*` branches; merge when tested; redeploy; update README.
+## Optional features
 
 | #   | Branch                  | Feature                       | Status      |
 | --- | ----------------------- | ----------------------------- | ----------- |
@@ -26,10 +24,10 @@ Work on `feat/*` branches; merge when tested; redeploy; update README.
 | O3  | `feat/charts`           | Monthly line chart            | Done        |
 | O4  | `feat/frontend-tests`   | RTL reading form tests        | Done        |
 | O5  | `feat/redis-cache`      | Redis report cache            | Done        |
-| O6  | `feat/bullmq-reminders` | BullMQ reminder job           | Done (branch) |
-| O7  | `feat/doctor-role`      | Doctor role                   | Not started |
+| O6  | `feat/bullmq-reminders` | BullMQ reminder job           | Done        |
+| O7  | `feat/doctor-role`      | Doctor role                   | Done (branch) |
 
-**Next optional:** O7 doctor role (`feat/doctor-role`).
+**Next:** merge `feat/doctor-role`, redeploy (migration runs on Render `start:prod`), submission assets.
 
 ## Human-only tasks outstanding
 
@@ -37,6 +35,4 @@ Work on `feat/*` branches; merge when tested; redeploy; update README.
 | -------------------------------------------------- | ------------------------- |
 | Screenshots in `docs/screenshots/` + README embeds | Before submit             |
 | 2–3 min screen recording                           | Before submit             |
-| `git tag v1.0-core` (optional but in plan)         | After final core sign-off |
 | Assignment reply email                             | Wed 9 Dec 2026            |
-| UptimeRobot / keep-warm (optional)                 | During review window      |

@@ -28,8 +28,8 @@ export default function Login() {
 
     setSubmitting(true);
     try {
-      await login({ email: email.trim(), password });
-      navigate('/');
+      const user = await login({ email: email.trim(), password });
+      navigate(user.role === 'doctor' ? '/doctor' : '/');
     } catch (err) {
       if (err instanceof ApiError && err.field) {
         setFieldError({ [err.field]: err.message });

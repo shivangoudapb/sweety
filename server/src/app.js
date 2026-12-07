@@ -6,6 +6,8 @@ import env from './config/env.js';
 import authRoutes from './routes/auth.routes.js';
 import healthRoutes from './routes/health.routes.js';
 import readingsRoutes from './routes/readings.routes.js';
+import doctorRoutes from './routes/doctor.routes.js';
+import meRoutes from './routes/me.routes.js';
 import reportsRoutes from './routes/reports.routes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
@@ -40,6 +42,8 @@ if (env.nodeEnv !== 'test') {
 
 app.use('/api', healthRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/me', meRoutes);
+app.use('/api/doctor', doctorRoutes);
 app.use('/api/readings', readingsRoutes);
 app.use('/api/reports', reportsRoutes);
 
