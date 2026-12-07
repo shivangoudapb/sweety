@@ -1,0 +1,43 @@
+import express from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import morgan from 'morgan';
+import env from './config/env.js';
+import healthRoutes from './routes/health.routes.js';
+import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+
+const app = express();
+
+if (env.nodeEnv !== 'test') {
+  app.set('trust proxy', 1);
+}
+
+app.use(helmet());
+
+const allowedOrigins = env.clientOrigin.split(',').map((o) => o.trim());
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
+    credentials: true,
+  }),
+);
+
+app.use(express.json({ limit: '100kb' }));
+
+if (env.nodeEnv !== 'test') {
+  app.use(morgan('dev'));
+}
+
+app.use('/api', healthRoutes);
+
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+export default app;
