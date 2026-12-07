@@ -35,11 +35,14 @@ export default function DoctorDashboard() {
 
   return (
     <Layout>
-      <section className="card">
-        <h1>Your patients</h1>
-        <p className="chart-subtitle">
+      <section className="card page-hero">
+        <p className="eyebrow">Care team</p>
+        <h1 className="page-title">Your patients</h1>
+        <p className="chart-subtitle section-desc">
           Patients who linked your account can be viewed here (read-only reports).
         </p>
+      </section>
+      <section className="card">
         {loading ? (
           <p className="muted">Loading patients…</p>
         ) : error ? (

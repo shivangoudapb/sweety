@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import '../config/loadEnv.js';
 import { closePool } from '../db/pool.js';
 import { runDailyReminderScan } from './reminderProcessor.js';
 

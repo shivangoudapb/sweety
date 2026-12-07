@@ -16,10 +16,10 @@ import { monthBoundsFromIso } from '../utils/monthBounds.js';
 import { SLOTS } from '../utils/slots.js';
 
 const LINE_COLORS = {
-  morning: '#2563eb',
-  after_breakfast: '#16a34a',
-  after_lunch: '#ea580c',
-  after_dinner: '#7c3aed',
+  morning: '#0d6b5c',
+  after_breakfast: '#3d8f7a',
+  after_lunch: '#c17f3a',
+  after_dinner: '#6b5b8c',
 };
 
 const slotLabelByKey = Object.fromEntries(SLOTS.map((s) => [s.key, s.label]));

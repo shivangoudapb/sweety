@@ -1,12 +1,13 @@
 # Progress
 
-_Last updated: 2025-12-08 — technical work complete on `main`_
+_Last updated: 2025-12-08 — core/optionals on `main`; UI polish in progress (local)_
 
 ## Done (agent / code)
 
 - Phases 0–11: core app, deploy, README, tests
 - **Optionals O1–O7** merged to `main`: Docker, pagination, charts, frontend tests, Redis report cache, BullMQ reminders, doctor role
 - **47 server + 16 client tests**; `npm test` and `npm run lint` from repo root
+- **UI refresh (local):** DM Sans + Fraunces, warm cream/teal theme, auth split layout, sticky header + bottom nav, page heroes — no API/behavior changes
 - Live: [app](https://sweety-mocha.vercel.app) · [API](https://sweety-api-3ct1.onrender.com) · [repo](https://github.com/shivangoudapb/sweety)
 - Prod: `REDIS_URL` for report cache; **`ENABLE_JOBS` left unset** on Render (see README Notes)
 

@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import '../config/loadEnv.js';
 import bcrypt from 'bcryptjs';
 import env from '../config/env.js';
 import { closePool, getPool } from './pool.js';

@@ -39,16 +39,19 @@ export default function AllReadings() {
 
   return (
     <Layout>
-      <section className="card">
+      <section className="card page-hero">
+        <p className="eyebrow">History</p>
         <div className="card-header-row">
-          <h2>All readings</h2>
+          <h1 className="page-title page-title--compact">All readings</h1>
           <Link to="/" className="btn btn-text">
             ← Dashboard
           </Link>
         </div>
-        <p className="muted">
+        <p className="muted section-desc">
           Paginated list (newest dates first). The API defaults to 20 readings per page.
         </p>
+      </section>
+      <section className="card">
         {error ? (
           <p className="field-error">
             {error}{' '}

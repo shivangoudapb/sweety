@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import * as readingsApi from '../api/readings.js';
 import * as reportsApi from '../api/reports.js';
 import { Layout } from '../components/Layout.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 import { MyDoctorSection } from '../components/MyDoctorSection.jsx';
 import { ReadingForm } from '../components/ReadingForm.jsx';
 import { ReadingList } from '../components/ReadingList.jsx';
@@ -15,6 +16,7 @@ const MonthlyReadingsChart = lazy(() =>
 );
 
 export default function Dashboard() {
+  const { user } = useAuth();
   const [selectedDate, setSelectedDate] = useState(todayIso());
   const [readings, setReadings] = useState([]);
   const [readingsLoading, setReadingsLoading] = useState(true);
@@ -108,9 +110,11 @@ export default function Dashboard() {
         </div>
       ) : null}
 
-      <section className="card date-card">
+      <section className="card date-card page-hero">
+        <p className="eyebrow">Today&apos;s focus</p>
+        <h1 className="page-title">Hello{user?.name ? `, ${user.name.split(' ')[0]}` : ''}</h1>
         <label className="date-picker-label">
-          Selected date
+          Date for readings &amp; reports
           <input
             type="date"
             max={today}
@@ -152,7 +156,10 @@ export default function Dashboard() {
       <MyDoctorSection />
 
       <section className="reports-section">
-        <h2>Reports</h2>
+        <div className="section-head">
+          <h2 className="section-title">Reports</h2>
+          <p className="section-desc">Summaries for the date you selected above.</p>
+        </div>
         <div className="reports-grid">
           <ReportCard
             report={reports.daily}

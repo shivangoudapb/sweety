@@ -57,11 +57,14 @@ export default function DoctorPatient() {
 
   return (
     <Layout>
-      <p>
-        <Link to="/doctor">← Back to patients</Link>
-      </p>
-      <section className="card date-card">
-        <h1>{patientName}</h1>
+      <section className="card date-card page-hero">
+        <p className="eyebrow">Patient view</p>
+        <div className="card-header-row">
+          <h1 className="page-title page-title--compact">{patientName}</h1>
+          <Link to="/doctor" className="btn btn-text">
+            ← Patients
+          </Link>
+        </div>
         <label className="date-picker-label">
           Report date
           <input
@@ -73,7 +76,10 @@ export default function DoctorPatient() {
         </label>
       </section>
       <section className="reports-section">
-        <h2>Reports</h2>
+        <div className="section-head">
+          <h2 className="section-title">Reports</h2>
+          <p className="section-desc">Read-only summaries for this patient on the date above.</p>
+        </div>
         <div className="reports-grid">
           <ReportCard
             report={reports.daily}

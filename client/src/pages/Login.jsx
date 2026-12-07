@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ApiError } from '../api/apiFetch.js';
+import { AuthLayout } from '../components/AuthLayout.jsx';
 import { ErrorBanner } from '../components/ErrorBanner.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
@@ -42,41 +43,40 @@ export default function Login() {
   }
 
   return (
-    <div className="auth-page">
-      <div className="auth-card card">
-        <h1>Log in to Sweety</h1>
-        <ErrorBanner message={banner} />
-        <form className="form-stack" onSubmit={handleSubmit} noValidate>
-          <label>
-            Email
-            <input
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            {fieldError.email ? <span className="field-error">{fieldError.email}</span> : null}
-          </label>
-          <label>
-            Password
-            <input
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-            {fieldError.password ? (
-              <span className="field-error">{fieldError.password}</span>
-            ) : null}
-          </label>
-          <button type="submit" className="btn btn-primary" disabled={submitting}>
-            {submitting ? 'Logging in…' : 'Log in'}
-          </button>
-        </form>
+    <AuthLayout
+      title="Welcome back"
+      footer={
         <p className="auth-switch">
           New here? <Link to="/register">Create an account</Link>
         </p>
-      </div>
-    </div>
+      }
+    >
+      <ErrorBanner message={banner} />
+      <form className="form-stack" onSubmit={handleSubmit} noValidate>
+        <label>
+          Email
+          <input
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          {fieldError.email ? <span className="field-error">{fieldError.email}</span> : null}
+        </label>
+        <label>
+          Password
+          <input
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          {fieldError.password ? <span className="field-error">{fieldError.password}</span> : null}
+        </label>
+        <button type="submit" className="btn btn-primary" disabled={submitting}>
+          {submitting ? 'Logging in…' : 'Log in'}
+        </button>
+      </form>
+    </AuthLayout>
   );
 }
