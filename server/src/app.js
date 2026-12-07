@@ -6,6 +6,7 @@ import env from './config/env.js';
 import authRoutes from './routes/auth.routes.js';
 import healthRoutes from './routes/health.routes.js';
 import readingsRoutes from './routes/readings.routes.js';
+import reportsRoutes from './routes/reports.routes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 const app = express();
@@ -40,6 +41,7 @@ if (env.nodeEnv !== 'test') {
 app.use('/api', healthRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/readings', readingsRoutes);
+app.use('/api/reports', reportsRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
