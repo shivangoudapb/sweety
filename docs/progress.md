@@ -21,7 +21,7 @@ Work on `feat/*` branches; merge when tested; redeploy; update README.
 
 | #   | Branch                  | Feature                       | Status      |
 | --- | ----------------------- | ----------------------------- | ----------- |
-| O1  | `feat/docker`           | Docker Compose                | Not started |
+| O1  | `feat/docker`           | Docker Compose                | Done        |
 | O2  | `feat/pagination`       | Pagination on `GET /readings` | Not started |
 | O3  | `feat/charts`           | Monthly line chart            | Not started |
 | O4  | `feat/frontend-tests`   | RTL reading form tests        | Not started |

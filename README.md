@@ -28,7 +28,9 @@ The API runs on Render’s **free tier**: the first request after idle can take 
 
 ### Optional (bonus)
 
-_None merged to `main` yet._
+- **O1 – Docker Compose:** full stack with Postgres (+ optional Redis profile) — see [Docker](#docker-compose)
+
+_Completed optionals are listed here as they are merged._
 
 ## Tech stack
 
@@ -273,6 +275,70 @@ npm run dev
 | App UI     | http://localhost:5173            |
 | API health | http://localhost:4000/api/health |
 
+## Docker Compose
+
+Run the **entire app** without installing PostgreSQL locally (requires [Docker Desktop](https://www.docker.com/products/docker-desktop/)).
+
+1. Copy root env defaults:
+
+```bash
+# Windows
+copy .env.example .env
+
+# macOS / Linux
+cp .env.example .env
+```
+
+2. Build and start API + UI + database:
+
+```bash
+docker compose up --build
+```
+
+3. Open **http://localhost:8080** (nginx serves the React app and proxies `/api` to the server).
+
+| URL                              | Purpose                                                          |
+| -------------------------------- | ---------------------------------------------------------------- |
+| http://localhost:8080            | Web app                                                          |
+| http://localhost:4000/api/health | API directly                                                     |
+| localhost:**5433**               | Postgres on the host (optional; DB user/password/db from `.env`) |
+
+Demo login after first start (seed runs automatically): `demo@example.com` / `Demo@1234`.
+
+**Database only** (e.g. with `npm run dev` on the host):
+
+```bash
+docker compose up db
+```
+
+Point `server/.env` at `DATABASE_URL=postgres://postgres:postgres@localhost:5433/sweety`.
+
+**Re-seed demo data** without restarting everything:
+
+```bash
+docker compose run --rm server npm run seed
+```
+
+**Optional Redis** (for O5/O6 later):
+
+```bash
+docker compose --profile redis up --build
+```
+
+**Stop and remove containers:**
+
+```bash
+docker compose down
+```
+
+**Stop and delete the database volume** (full reset):
+
+```bash
+docker compose down -v
+```
+
+Production deploy (Vercel/Render/Neon) does **not** use Compose.
+
 ## Running tests
 
 ```bash
@@ -314,6 +380,8 @@ Successful JSON uses a `{ "data": … }` envelope. Errors use `{ "error": { "cod
 
 ```
 sweety/
+├── docker-compose.yml      # O1: db + server + client (+ redis profile)
+├── .env.example            # Compose Postgres + JWT for local Docker
 ├── client/                 # React + Vite SPA
 │   ├── src/api/              # apiFetch + resource clients
 │   ├── src/components/       # forms, lists, reports
