@@ -47,6 +47,7 @@ const env = Object.freeze({
   bcryptRounds: parseIntEnv('BCRYPT_ROUNDS', isTest ? 4 : 10),
   clientOrigin: optionalEnv('CLIENT_ORIGIN', 'http://localhost:5173'),
   appTimezone: optionalEnv('APP_TIMEZONE', 'Asia/Kolkata'),
+  redisUrl: optionalEnv('REDIS_URL', ''),
 });
 
 export default env;

@@ -1,3 +1,4 @@
+import { invalidateUserReports } from '../cache/reportCache.js';
 import { getPool } from '../db/pool.js';
 import {
   countReadingsForDate,
@@ -137,6 +138,7 @@ export async function createReading(userId, body) {
       value,
     });
     await client.query('COMMIT');
+    await invalidateUserReports(userId);
     return toApiReading(row);
   } catch (err) {
     await client.query('ROLLBACK');
@@ -255,6 +257,7 @@ export async function updateReadingForUser(userId, id, body) {
       value,
     });
     await client.query('COMMIT');
+    await invalidateUserReports(userId);
     return toApiReading(row);
   } catch (err) {
     await client.query('ROLLBACK');
@@ -272,4 +275,5 @@ export async function deleteReadingForUser(userId, id) {
   if (!deleted) {
     throw new AppError('Not found.', { statusCode: 404, code: 'NOT_FOUND' });
   }
+  await invalidateUserReports(userId);
 }

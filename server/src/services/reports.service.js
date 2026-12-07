@@ -7,6 +7,7 @@ import {
   monthToDateRange,
   previousMonthRange,
 } from '../utils/dates.js';
+import { getOrSetReport } from '../cache/reportCache.js';
 import { AppError } from '../utils/errors.js';
 
 const REPORT_TYPES = {
@@ -54,17 +55,21 @@ async function buildReport(userId, reportKey, selectedDate) {
   return report;
 }
 
-export function getDailyReport(userId, dateParam) {
+async function getCachedReport(userId, reportKey, dateParam) {
   const selectedDate = parseReportDate(dateParam);
-  return buildReport(userId, 'daily', selectedDate);
+  return getOrSetReport(userId, reportKey, selectedDate, () =>
+    buildReport(userId, reportKey, selectedDate),
+  );
+}
+
+export function getDailyReport(userId, dateParam) {
+  return getCachedReport(userId, 'daily', dateParam);
 }
 
 export function getMonthToDateReport(userId, dateParam) {
-  const selectedDate = parseReportDate(dateParam);
-  return buildReport(userId, 'month-to-date', selectedDate);
+  return getCachedReport(userId, 'month-to-date', dateParam);
 }
 
 export function getMonthlyReport(userId, dateParam) {
-  const selectedDate = parseReportDate(dateParam);
-  return buildReport(userId, 'monthly', selectedDate);
+  return getCachedReport(userId, 'monthly', dateParam);
 }

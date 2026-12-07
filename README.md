@@ -24,7 +24,7 @@ The API runs on Render’s **free tier**: the first request after idle can take 
 - Server-side validation with the brief’s exact error messages (shown in the UI)
 - Daily, month-to-date, and monthly reports
 - Idempotent seed script with demo data
-- **32 server tests** (auth, readings, reports, pagination, date helpers)
+- **36 server tests** (auth, readings, reports, pagination, report cache, date helpers)
 
 ### Optional (bonus)
 
@@ -32,6 +32,7 @@ The API runs on Render’s **free tier**: the first request after idle can take 
 - **O2 – Pagination** on `GET /api/readings` (`page`, `limit`, max 200); UI at [/readings](https://sweety-mocha.vercel.app/readings) (after deploy)
 - **O3 – Monthly chart** — Recharts line chart on the dashboard for the month of the selected date (four lines, one per slot)
 - **O4 – Frontend tests** — Vitest + React Testing Library for the reading form (`cd client && npm test`)
+- **O5 – Redis report cache** — optional `REDIS_URL`; report APIs send `X-Cache: HIT|MISS` when enabled; invalidated on reading changes
 
 ## Tech stack
 
@@ -245,6 +246,7 @@ npm run seed
 | `BCRYPT_ROUNDS`     | server  | No          | bcrypt cost                                     | `10`                                                                        |
 | `CLIENT_ORIGIN`     | server  | No          | CORS allow-list (comma-separated)               | `http://localhost:5173` (local) or `https://sweety-mocha.vercel.app` (prod) |
 | `APP_TIMEZONE`      | server  | No          | IANA zone for “today”                           | `Asia/Kolkata`                                                              |
+| `REDIS_URL`         | server  | No          | Report cache (O5); omit to skip Redis           | `redis://localhost:6379` or Upstash `rediss://…`                            |
 | `VITE_API_URL`      | client  | No          | API base                                        | `/api` (local) or `https://sweety-api-3ct1.onrender.com/api` (prod)         |
 
 **Production (Render):** set `NODE_ENV=production`, `DATABASE_URL` (Neon), `JWT_SECRET`, and the rows above — **do not** set `TEST_DATABASE_URL` (local tests only).
@@ -321,11 +323,13 @@ Point `server/.env` at `DATABASE_URL=postgres://postgres:postgres@localhost:5433
 docker compose run --rm server npm run seed
 ```
 
-**Optional Redis** (for O5/O6 later):
+**Optional Redis** (report cache O5; BullMQ O6):
 
 ```bash
-docker compose --profile redis up --build
+docker compose --profile redis up -d redis
 ```
+
+Add to `server/.env`: `REDIS_URL=redis://localhost:6379`. Without `REDIS_URL`, reports always come from Postgres (same behaviour as production until you set Upstash on Render).
 
 **Stop and remove containers:**
 

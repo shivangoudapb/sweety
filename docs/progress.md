@@ -24,12 +24,12 @@ Work on `feat/*` branches; merge when tested; redeploy; update README.
 | O1  | `feat/docker`           | Docker Compose                | Done        |
 | O2  | `feat/pagination`       | Pagination on `GET /readings` | Done        |
 | O3  | `feat/charts`           | Monthly line chart            | Done        |
-| O4  | `feat/frontend-tests`   | RTL reading form tests        | Done (branch) |
-| O5  | `feat/redis-cache`      | Redis report cache            | Not started |
+| O4  | `feat/frontend-tests`   | RTL reading form tests        | Done        |
+| O5  | `feat/redis-cache`      | Redis report cache            | Done (branch) |
 | O6  | `feat/bullmq-reminders` | BullMQ reminder job           | Not started |
 | O7  | `feat/doctor-role`      | Doctor role                   | Not started |
 
-**Next optional:** O5 Redis report cache (`feat/redis-cache`).
+**Next optional:** O6 BullMQ reminders (`feat/bullmq-reminders`).
 
 ## Human-only tasks outstanding
 
