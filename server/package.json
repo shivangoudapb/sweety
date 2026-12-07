@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
+    "start:prod": "node-pg-migrate up && node src/db/seed.js && node src/server.js",
     "migrate": "node-pg-migrate up",
     "migrate:down": "node-pg-migrate down",
     "seed": "node src/db/seed.js",
@@ -24,11 +25,11 @@
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.3",
     "morgan": "^1.10.0",
+    "node-pg-migrate": "^7.9.1",
     "pg": "^8.13.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "node-pg-migrate": "^7.9.1",
     "supertest": "^7.0.0",
     "vitest": "^2.1.8"
   }
