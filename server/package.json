@@ -8,10 +8,24 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "migrate": "node-pg-migrate",
+    "migrate": "node-pg-migrate up",
+    "migrate:down": "node-pg-migrate down",
     "seed": "node src/db/seed.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint . && prettier --check ."
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "morgan": "^1.10.0",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "node-pg-migrate": "^7.9.1",
+    "supertest": "^7.0.0",
+    "vitest": "^2.1.8"
   }
 }
