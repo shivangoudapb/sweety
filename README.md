@@ -364,10 +364,12 @@ Requires `TEST_DATABASE_URL` in `server/.env`. The suite runs migrations on the 
 
 After `npm run seed`:
 
-| Field    | Value              |
-| -------- | ------------------ |
-| Email    | `demo@example.com` |
-| Password | `Demo@1234`        |
+| Role    | Email                | Password       |
+| ------- | -------------------- | -------------- |
+| Patient | `demo@example.com`   | `Demo@1234`    |
+| Doctor  | `doctor@example.com` | `Doctor@1234`  |
+
+The seed links the demo doctor to the demo patient so you can log in as the doctor and open the patient’s reports immediately.
 
 ## API overview
 
@@ -386,6 +388,13 @@ Base path: `/api`. Full contract: [docs/02-architecture.md](docs/02-architecture
 | GET    | `/reports/daily`         | Yes (`?date=`)                 |
 | GET    | `/reports/month-to-date` | Yes (`?date=`)                 |
 | GET    | `/reports/monthly`       | Yes (`?date=`)                 |
+| GET    | `/me/doctor`             | Yes (patient)                  |
+| PUT    | `/me/doctor`             | Yes (patient; body `doctorEmail`) |
+| DELETE | `/me/doctor`             | Yes (patient)                  |
+| GET    | `/doctor/patients`       | Yes (doctor)                   |
+| GET    | `/doctor/patients/:id/reports/daily` | Yes (doctor; `?date=`) |
+| GET    | `/doctor/patients/:id/reports/month-to-date` | Yes (doctor)   |
+| GET    | `/doctor/patients/:id/reports/monthly` | Yes (doctor)       |
 
 Successful JSON uses a `{ "data": … }` envelope. Errors use `{ "error": { "code", "message", "field?" } }`.
 
@@ -431,7 +440,9 @@ Use this on a **clean DB** after migrate + seed, or register a **new user** for 
 - [ ] Delete with confirmation; re-add same slot
 - [ ] Three report cards show correct ranges and stats; daily lists slots in order
 - [ ] Empty reports show friendly copy when count is 0
-- [ ] Log in as demo user; seeded reports are non-empty
+- [ ] Log in as demo patient; seeded reports are non-empty
+- [ ] Log in as demo doctor; open linked patient reports (O7)
+- [ ] Optional: `/readings` pagination, month chart, Docker `compose up`, `npm run job:reminders` locally
 - [ ] `npm test` (server + client) and `npm run lint` pass
 
 ## Deployment
@@ -461,7 +472,19 @@ Redeploy after merging to `main`: Vercel and Render auto-deploy from GitHub when
 
 ## Screenshots
 
-Add PNGs under `docs/screenshots/` (login, dashboard, validation errors, reports, empty state) and link them here before submission.
+Add PNGs under `docs/screenshots/` and embed them below (human task before submit). Suggested captures:
+
+1. Login or register (with patient/doctor role if you show O7)
+2. Dashboard with readings and reports
+3. At least one validation error in the form
+4. All three report cards with data; one empty state
+5. Optional: month chart, All readings pagination, doctor patient view, Redis `X-Cache` in DevTools (optional)
+
+Example embed after you add files:
+
+```markdown
+![Dashboard](docs/screenshots/dashboard.png)
+```
 
 ---
 

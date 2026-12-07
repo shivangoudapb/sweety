@@ -42,7 +42,7 @@ Must-have test list (also in the plan phases):
   - a few days with all 4 slots; realistic values (roughly 80–110 fasting, 110–180 after meals), plus a couple of higher readings so highest/lowest are interesting; always within 40–600; never in the future
 - **Idempotent:** re-running removes only the demo user's readings and recreates them. It never touches other users' data.
 - Prints a clear summary (user, number of readings created).
-- After the Doctor bonus: also creates `doctor@example.com` / `Demo@1234` linked to the demo patient.
+- After the Doctor bonus: also creates `doctor@example.com` / `Doctor@1234` linked to the demo patient.
 - Never print secrets; do not run automatically in production on every start.
 
 ## 3. README requirements
