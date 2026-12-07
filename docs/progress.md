@@ -1,6 +1,6 @@
 # Progress
 
-_Last updated: 2025-12-07 (Phase 0)_
+_Last updated: 2025-12-07 (Phase 1 in progress)_
 
 ## Done
 
@@ -8,12 +8,14 @@ _Last updated: 2025-12-07 (Phase 0)_
 - Phase 0: git init, `.gitignore`, `.nvmrc`, root tooling (ESLint, Prettier, scripts)
 - Root `README.md` skeleton
 - `server/` and `client/` package scaffolds
+- **Local DB:** Docker container `sweety-postgres` (Postgres 16) with `sweety` + `sweety_test`
+- `server/.env` created locally (gitignored) — not on GitHub
+- Phase 1 (partial): env config, pool, migration 001, Express app, `GET /api/health`, Vitest + Supertest, health test green
 
 ## Next
 
-- **Human:** Create GitHub repo, add `origin`, push `main` (commands in latest session summary)
-- **Human:** PostgreSQL – create `sweety` and `sweety_test` databases
-- Phase 1 – Server foundation and database (env, pool, migrations, health endpoint, test harness)
+- Phase 2 – Authentication
+- Commit Phase 1 server work when ready
 
 ## Open assumptions
 
@@ -23,8 +25,8 @@ _Last updated: 2025-12-07 (Phase 0)_
 
 | Task | When |
 |------|------|
-| Create empty GitHub repo `sweety` (public) and add remote | After Phase 0 commits |
-| Local PostgreSQL: databases `sweety` + `sweety_test` | Before Phase 1 tests |
+| ~~Create empty GitHub repo~~ | Done |
+| ~~Local PostgreSQL~~ | Done via Docker (`sweety-postgres`) |
 | Neon / Render / Vercel accounts | Phase 11 |
 | Screenshots and demo recording | Phase 13 |
 | Submission email | Deadline Wed 9 Dec 2026 |
