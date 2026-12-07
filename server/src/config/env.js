@@ -48,6 +48,8 @@ const env = Object.freeze({
   clientOrigin: optionalEnv('CLIENT_ORIGIN', 'http://localhost:5173'),
   appTimezone: optionalEnv('APP_TIMEZONE', 'Asia/Kolkata'),
   redisUrl: optionalEnv('REDIS_URL', ''),
+  enableJobs: optionalEnv('ENABLE_JOBS', 'false').toLowerCase() === 'true',
+  reminderCron: optionalEnv('REMINDER_CRON', '0 20 * * *'),
 });
 
 export default env;

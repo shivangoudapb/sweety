@@ -25,11 +25,11 @@ Work on `feat/*` branches; merge when tested; redeploy; update README.
 | O2  | `feat/pagination`       | Pagination on `GET /readings` | Done        |
 | O3  | `feat/charts`           | Monthly line chart            | Done        |
 | O4  | `feat/frontend-tests`   | RTL reading form tests        | Done        |
-| O5  | `feat/redis-cache`      | Redis report cache            | Done (branch) |
-| O6  | `feat/bullmq-reminders` | BullMQ reminder job           | Not started |
+| O5  | `feat/redis-cache`      | Redis report cache            | Done        |
+| O6  | `feat/bullmq-reminders` | BullMQ reminder job           | Done (branch) |
 | O7  | `feat/doctor-role`      | Doctor role                   | Not started |
 
-**Next optional:** O6 BullMQ reminders (`feat/bullmq-reminders`).
+**Next optional:** O7 doctor role (`feat/doctor-role`).
 
 ## Human-only tasks outstanding
 

@@ -24,7 +24,7 @@ The API runs on Render’s **free tier**: the first request after idle can take 
 - Server-side validation with the brief’s exact error messages (shown in the UI)
 - Daily, month-to-date, and monthly reports
 - Idempotent seed script with demo data
-- **36 server tests** (auth, readings, reports, pagination, report cache, date helpers)
+- **41 server tests** (auth, readings, reports, pagination, cache, reminders, date helpers)
 
 ### Optional (bonus)
 
@@ -33,6 +33,7 @@ The API runs on Render’s **free tier**: the first request after idle can take 
 - **O3 – Monthly chart** — Recharts line chart on the dashboard for the month of the selected date (four lines, one per slot)
 - **O4 – Frontend tests** — Vitest + React Testing Library for the reading form (`cd client && npm test`)
 - **O5 – Redis report cache** — optional `REDIS_URL`; report APIs send `X-Cache: HIT|MISS` when enabled; invalidated on reading changes
+- **O6 – Reminder job** — optional BullMQ scan logs users under 4 readings for today (`ENABLE_JOBS=true` + `REDIS_URL`); manual `npm run job:reminders` in `server/`
 
 ## Tech stack
 
@@ -246,7 +247,9 @@ npm run seed
 | `BCRYPT_ROUNDS`     | server  | No          | bcrypt cost                                     | `10`                                                                        |
 | `CLIENT_ORIGIN`     | server  | No          | CORS allow-list (comma-separated)               | `http://localhost:5173` (local) or `https://sweety-mocha.vercel.app` (prod) |
 | `APP_TIMEZONE`      | server  | No          | IANA zone for “today”                           | `Asia/Kolkata`                                                              |
-| `REDIS_URL`         | server  | No          | Report cache (O5); omit to skip Redis           | `redis://localhost:6379` or Upstash `rediss://…`                            |
+| `REDIS_URL`         | server  | No          | Report cache (O5) and jobs (O6)                 | `redis://localhost:6379` or Upstash `rediss://…`                            |
+| `ENABLE_JOBS`       | server  | No          | BullMQ reminder worker (needs `REDIS_URL`)      | `true` / omit (default off)                                                 |
+| `REMINDER_CRON`     | server  | No          | Cron for daily reminder scan (`APP_TIMEZONE`) | `0 20 * * *` (8:00 PM daily)                                                |
 | `VITE_API_URL`      | client  | No          | API base                                        | `/api` (local) or `https://sweety-api-3ct1.onrender.com/api` (prod)         |
 
 **Production (Render):** set `NODE_ENV=production`, `DATABASE_URL` (Neon), `JWT_SECRET`, and the rows above — **do not** set `TEST_DATABASE_URL` (local tests only).
@@ -261,6 +264,7 @@ npm run seed
 | `npm run lint`        | root   | ESLint + Prettier check both packages       |
 | `npm run migrate`     | server | Apply Postgres migrations                   |
 | `npm run seed`        | server | Demo user + sample readings (idempotent)    |
+| `npm run job:reminders` | server | Run one reminder scan (no Redis required)   |
 | `npm test`            | server | Vitest integration suite                    |
 | `npm run dev`         | server | API with `--watch`                          |
 | `npm run start:prod`  | server | Migrate + seed + listen (used on Render)    |
@@ -330,6 +334,8 @@ docker compose --profile redis up -d redis
 ```
 
 Add to `server/.env`: `REDIS_URL=redis://localhost:6379`. Without `REDIS_URL`, reports always come from Postgres (same behaviour as production until you set Upstash on Render).
+
+**Reminder job (O6)** — same Redis; add `ENABLE_JOBS=true`. Optional `REMINDER_CRON` (default `0 20 * * *` in `APP_TIMEZONE`). Run once manually: `cd server && npm run job:reminders`. Log line shape: `{"event":"reminder_log","userId":1,"date":"2025-12-07","readings":"2/4"}`. On Render free tier the cron only runs while the service is awake; watch Upstash command usage and disable jobs if needed.
 
 **Stop and remove containers:**
 

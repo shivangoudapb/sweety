@@ -12,12 +12,14 @@
     "migrate": "node-pg-migrate up",
     "migrate:down": "node-pg-migrate down",
     "seed": "node src/db/seed.js",
+    "job:reminders": "node src/jobs/runRemindersOnce.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint . && prettier --check ."
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "bullmq": "^6.7.13",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
