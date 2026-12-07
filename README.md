@@ -30,7 +30,8 @@ The API runs on Render’s **free tier**: the first request after idle can take 
 
 - **O1 – Docker Compose** — see [Docker Compose](#docker-compose)
 - **O2 – Pagination** on `GET /api/readings` (`page`, `limit`, max 200); UI at [/readings](https://sweety-mocha.vercel.app/readings) (after deploy)
-- **O3 – Monthly chart** — Recharts line chart on the dashboard for the month of the selected date (four lines, one per slot); `cd client && npm test` for the chart data helper
+- **O3 – Monthly chart** — Recharts line chart on the dashboard for the month of the selected date (four lines, one per slot)
+- **O4 – Frontend tests** — Vitest + React Testing Library for the reading form (`cd client && npm test`)
 
 ## Tech stack
 
@@ -41,7 +42,7 @@ The API runs on Render’s **free tier**: the first request after idle can take 
 | Auth       | bcryptjs, JWT (`Authorization: Bearer`)                 |
 | Validation | Zod (auth); custom rules (readings)                     |
 | Frontend   | React 19, Vite, React Router, Recharts (O3 chart)       |
-| Tests      | Vitest + Supertest (server); Vitest (client chart helper) |
+| Tests      | Vitest + Supertest (server); Vitest + RTL (client)         |
 
 ---
 
@@ -254,14 +255,14 @@ npm run seed
 | --------------------- | ------ | ------------------------------------------- |
 | `npm run install:all` | root   | Install root + server + client dependencies |
 | `npm run dev`         | root   | API + client together (`concurrently`)      |
-| `npm test`            | root   | Server tests only                           |
+| `npm test`            | root   | Server + client tests                       |
 | `npm run lint`        | root   | ESLint + Prettier check both packages       |
 | `npm run migrate`     | server | Apply Postgres migrations                   |
 | `npm run seed`        | server | Demo user + sample readings (idempotent)    |
 | `npm test`            | server | Vitest integration suite                    |
 | `npm run dev`         | server | API with `--watch`                          |
 | `npm run start:prod`  | server | Migrate + seed + listen (used on Render)    |
-| `npm test`            | client | Vitest (monthly chart data helper, O3)      |
+| `npm test`            | client | Vitest (reading form RTL + chart helper)    |
 | `npm run build`       | client | Production build to `client/dist`           |
 
 ## Running locally
@@ -420,7 +421,7 @@ Use this on a **clean DB** after migrate + seed, or register a **new user** for 
 - [ ] Three report cards show correct ranges and stats; daily lists slots in order
 - [ ] Empty reports show friendly copy when count is 0
 - [ ] Log in as demo user; seeded reports are non-empty
-- [ ] `cd server && npm test` and `npm run lint` pass
+- [ ] `npm test` (server + client) and `npm run lint` pass
 
 ## Deployment
 

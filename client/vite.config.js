@@ -4,8 +4,9 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   plugins: [react()],
   test: {
-    environment: 'node',
-    include: ['src/**/*.test.js'],
+    environment: 'jsdom',
+    include: ['src/**/*.test.js', 'src/**/*.test.jsx'],
+    setupFiles: ['./src/test/setup.js'],
   },
   server: {
     port: 5173,
